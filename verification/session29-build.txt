@@ -1,0 +1,69 @@
+
+> community-disaster-alert-response-matrix@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.3.1 building client environment for production...
+transforming...
+✓ 2223 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                  2.38 kB │ gzip:   0.90 kB
+dist/assets/public-sans-vietnamese-wght-normal-CtlIRbEm.woff2    7.71 kB
+dist/assets/public-sans-latin-ext-wght-normal-MQgHevqp.woff2    18.47 kB
+dist/assets/public-sans-latin-wght-normal-DdeTHZLK.woff2        26.83 kB
+dist/assets/liveAlerts-D5inddR6.css                              0.49 kB │ gzip:   0.29 kB
+dist/assets/meta-Cxti90sp.css                                    0.79 kB │ gzip:   0.38 kB
+dist/assets/MessagesPage-D7zbIap5.css                            1.01 kB │ gzip:   0.38 kB
+dist/assets/LeafletSurface-Gpzzg-5g.css                         17.30 kB │ gzip:   7.03 kB
+dist/assets/index-3xG-jKyS.css                                 186.50 kB │ gzip:  32.01 kB
+dist/assets/commsTypes-Cr8TRiPg.js                               0.10 kB │ gzip:   0.11 kB
+dist/assets/search-x-BVSkEQ3b.js                                 0.29 kB │ gzip:   0.22 kB
+dist/assets/useMediaQuery-EooTDDhF.js                            0.33 kB │ gzip:   0.23 kB
+dist/assets/users-BbiHcIAt.js                                    0.34 kB │ gzip:   0.25 kB
+dist/assets/shield-check-BWaHqHp3.js                             0.35 kB │ gzip:   0.27 kB
+dist/assets/heart-pulse-CWa4uJfX.js                              0.37 kB │ gzip:   0.28 kB
+dist/assets/bell-ring-BkHAPgma.js                                0.43 kB │ gzip:   0.30 kB
+dist/assets/ResourcesPage-Fu2j_81R.js                            0.45 kB │ gzip:   0.30 kB
+dist/assets/SheltersPage-DVC6k1co.js                             0.46 kB │ gzip:   0.30 kB
+dist/assets/layers-DVLwwvpJ.js                                   0.47 kB │ gzip:   0.28 kB
+dist/assets/useShelters-BY4BiQw4.js                              0.49 kB │ gzip:   0.31 kB
+dist/assets/NotFoundPage-Bl0co_Kg.js                             0.49 kB │ gzip:   0.34 kB
+dist/assets/ambulance-BSL2Gggk.js                                0.55 kB │ gzip:   0.33 kB
+dist/assets/EmergencyContactPanel-vvaMefwr.js                    0.67 kB │ gzip:   0.39 kB
+dist/assets/useLogisticsQuery-BAO4dX12.js                        0.73 kB │ gzip:   0.46 kB
+dist/assets/ResponseMatrixPage-Ctlr3zEU.js                       0.77 kB │ gzip:   0.50 kB
+dist/assets/liveAlerts-Ckpp7RuX.js                               1.97 kB │ gzip:   0.92 kB
+dist/assets/LocationControls-BJUI-S5M.js                         2.44 kB │ gzip:   1.14 kB
+dist/assets/locationServices-Dg0zCd-k.js                         3.30 kB │ gzip:   1.72 kB
+dist/assets/SettingsPage-DG1uv7PL.js                             4.47 kB │ gzip:   1.72 kB
+dist/assets/resourceData-CAN9d2rg.js                             4.53 kB │ gzip:   1.63 kB
+dist/assets/DesignSystemPage-3VjerR-V.js                         4.74 kB │ gzip:   1.79 kB
+dist/assets/ApplicationStatusPage-DjFPfHq_.js                    4.75 kB │ gzip:   1.87 kB
+dist/assets/ReportIncidentPage-D0KluTrO.js                       5.18 kB │ gzip:   2.39 kB
+dist/assets/NotificationsPage-C_I3UN_6.js                        5.68 kB │ gzip:   2.22 kB
+dist/assets/incidentBackend-B6BnExyi.js                          6.51 kB │ gzip:   2.76 kB
+dist/assets/AuthContext-CzUGe5QY.js                              7.88 kB │ gzip:   2.97 kB
+dist/assets/AlertsPage-CDTeM2I1.js                               8.09 kB │ gzip:   2.91 kB
+dist/assets/jsx-runtime-D3jfb0Ew.js                              8.90 kB │ gzip:   3.38 kB
+dist/assets/AnalyticsPage-Dlw818su.js                            9.46 kB │ gzip:   3.47 kB
+dist/assets/LiveMapPage-U1aMecCz.js                             10.53 kB │ gzip:   3.97 kB
+dist/assets/meta-Bqkfivg7.js                                    10.92 kB │ gzip:   4.14 kB
+dist/assets/MessagesPage-C0v-Nm0M.js                            11.35 kB │ gzip:   4.00 kB
+dist/assets/CommunityContext-BzRP_hKU.js                        14.85 kB │ gzip:   5.16 kB
+dist/assets/matrixCore-BW-BFjfN.js                              17.38 kB │ gzip:   6.83 kB
+dist/assets/VolunteersPage-C4yAhnb5.js                          28.13 kB │ gzip:   8.41 kB
+dist/assets/PageContainer-ClfPPRPI.js                           60.16 kB │ gzip:  21.02 kB
+dist/assets/LeafletSurface-BqvJpaWf.js                         153.59 kB │ gzip:  45.54 kB
+dist/assets/index-DtqbVDlS.js                                  727.66 kB │ gzip: 212.16 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 3.12s
+npm notice
+npm notice New major version of npm available! 11.17.0 -> 12.2.2
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.2
+npm notice To update run: npm install -g npm@12.2.2
+npm notice

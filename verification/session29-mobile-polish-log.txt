@@ -1,0 +1,76 @@
+Coordinator 390
+Browser console http://127.0.0.1:5194/register %o
+
+%s
+
+%s
+ TypeError: Cannot read properties of undefined (reading 'find')
+    at RegistrationPage (http://127.0.0.1:5194/src/pages/RegistrationPage.tsx:104:37)
+    at Object.react_stack_bottom_frame (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:14142:12)
+    at renderWithHooks (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:4400:19)
+    at updateFunctionComponent (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:5775:16)
+    at beginWork (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:6391:20)
+    at runWithFiberInDEV (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:944:66)
+    at performUnitOfWork (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:9148:92)
+    at workLoopSync (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:9044:37)
+    at renderRootSync (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:9028:6)
+    at performWorkOnRoot (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:8715:27) The above error occurred in the <RegistrationPage> component. React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+Browser console http://127.0.0.1:5194/register The page failed to render: TypeError: Cannot read properties of undefined (reading 'find')
+    at RegistrationPage (http://127.0.0.1:5194/src/pages/RegistrationPage.tsx:104:37)
+    at Object.react_stack_bottom_frame (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:14142:12)
+    at renderWithHooks (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:4400:19)
+    at updateFunctionComponent (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:5775:16)
+    at beginWork (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:6391:20)
+    at runWithFiberInDEV (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:944:66)
+    at performUnitOfWork (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:9148:92)
+    at workLoopSync (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:9044:37)
+    at renderRootSync (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:9028:6)
+    at performWorkOnRoot (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:8715:27) 
+    at RegistrationPage (http://127.0.0.1:5194/src/pages/RegistrationPage.tsx:64:32)
+    at RenderedRoute (http://127.0.0.1:5194/node_modules/.vite/deps/react-router-dom.js?v=7bf7dd9e:4204:26)
+    at Routes (http://127.0.0.1:5194/node_modules/.vite/deps/react-router-dom.js?v=7bf7dd9e:4886:19)
+    at App (<anonymous>)
+    at Router (http://127.0.0.1:5194/node_modules/.vite/deps/react-router-dom.js?v=7bf7dd9e:4838:29)
+    at BrowserRouter (http://127.0.0.1:5194/node_modules/.vite/deps/react-router-dom.js?v=7bf7dd9e:7287:26)
+    at AuthProvider (http://127.0.0.1:5194/src/layout/AuthContext.tsx:10:32)
+    at ErrorBoundary (http://127.0.0.1:5194/src/components/ui/ErrorBoundary.tsx:6:8)
+Browser console http://127.0.0.1:5194/request-help %o
+
+%s
+
+%s
+ TypeError: scopes.map is not a function
+    at PublicHelpExperience (http://127.0.0.1:5194/src/components/help/PublicHelpExperience.tsx:516:29)
+    at Object.react_stack_bottom_frame (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:14142:12)
+    at renderWithHooks (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:4400:19)
+    at updateFunctionComponent (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:5775:16)
+    at beginWork (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:6391:20)
+    at runWithFiberInDEV (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:944:66)
+    at performUnitOfWork (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:9148:92)
+    at workLoopSync (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:9044:37)
+    at renderRootSync (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:9028:6)
+    at performWorkOnRoot (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:8715:27) The above error occurred in the <PublicHelpExperience> component. React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+Browser console http://127.0.0.1:5194/request-help The page failed to render: TypeError: scopes.map is not a function
+    at PublicHelpExperience (http://127.0.0.1:5194/src/components/help/PublicHelpExperience.tsx:516:29)
+    at Object.react_stack_bottom_frame (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:14142:12)
+    at renderWithHooks (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:4400:19)
+    at updateFunctionComponent (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:5775:16)
+    at beginWork (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:6391:20)
+    at runWithFiberInDEV (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:944:66)
+    at performUnitOfWork (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:9148:92)
+    at workLoopSync (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:9044:37)
+    at renderRootSync (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:9028:6)
+    at performWorkOnRoot (http://127.0.0.1:5194/node_modules/.vite/deps/react-dom_client.js?v=7bf7dd9e:8715:27) 
+    at PublicHelpExperience (http://127.0.0.1:5194/src/components/help/PublicHelpExperience.tsx:31:30)
+    at RequestHelpPage (http://127.0.0.1:5194/src/pages/RequestHelpPage.tsx:21:43)
+    at ResponseStoreProvider (http://127.0.0.1:5194/src/store/ResponseStore.tsx:37:41)
+    at CommunityProvider (http://127.0.0.1:5194/src/layout/CommunityContext.tsx:26:37)
+    at PublicHelp (<anonymous>)
+    at RenderedRoute (http://127.0.0.1:5194/node_modules/.vite/deps/react-router-dom.js?v=7bf7dd9e:4204:26)
+    at Routes (http://127.0.0.1:5194/node_modules/.vite/deps/react-router-dom.js?v=7bf7dd9e:4886:19)
+    at App (<anonymous>)
+    at Router (http://127.0.0.1:5194/node_modules/.vite/deps/react-router-dom.js?v=7bf7dd9e:4838:29)
+    at BrowserRouter (http://127.0.0.1:5194/node_modules/.vite/deps/react-router-dom.js?v=7bf7dd9e:7287:26)
+    at AuthProvider (http://127.0.0.1:5194/src/layout/AuthContext.tsx:10:32)
+    at ErrorBoundary (http://127.0.0.1:5194/src/components/ui/ErrorBoundary.tsx:6:8)
+[{"role":"coordinator","width":390,"routes":16,"analyticsAndCommand":true,"drawerKeyboard":true,"errors":[]},{"role":"rescue_team","width":390,"currentAssignmentFirst":true,"analyticsDenied":true,"errors":[]},{"role":"volunteer","width":390,"currentAssignmentFirst":true,"analyticsDenied":true,"errors":[]},{"role":"public","width":390,"routes":3,"errors":[]}]

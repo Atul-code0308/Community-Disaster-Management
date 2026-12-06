@@ -1,0 +1,22 @@
+{
+  "engine": "Disposable PGlite, Auth/Storage schema test doubles; pgcrypto extension declaration skipped",
+  "checks": [
+    "Applied 202611060001_security_roles_rls.sql",
+    "Applied 202611060002_account_status.sql",
+    "Applied 202611060003_account_role_types.sql",
+    "Applied 202611060004_role_registration.sql",
+    "Applied 202611060005_account_profile.sql",
+    "Applied 202611060006_public_help_tracking.sql",
+    "Applied 202611100001_incident_response.sql",
+    "Applied 202611100002_response_queries.sql",
+    "Applied 202611100003_responder_assignments.sql",
+    "Applied 202611100004_assignment_queries_and_matrix.sql",
+    "Pending rescue teams denied; only coordinators approve; eligible offer persisted; idempotent retry and duplicate/overlapping offers enforced",
+    "Volunteer self-only profile/skills/availability persist; unavailable/unverified eligibility, foreign assignment writes, cross-tenant reads, direct table writes and history forgery denied",
+    "Accept/start/complete sequence, decline reason, responsible-user history, stale-version conflicts, completed activities and matrix terminal-state projections verified",
+    "Off-duty availability blocks new offers, suspended teams cannot act, coordinators can cancel with a reason",
+    "Response Matrix offers, help-linked tasks, atomic rollback across resources and assignments, and coordinator completion confirmation passed",
+    "Reoffering the same responder after a completed task creates a new offer, not a stale association",
+    "Approved registration skills/service area initialize the profile; availability requires explicit opt-in; suspended users denied"
+  ]
+}

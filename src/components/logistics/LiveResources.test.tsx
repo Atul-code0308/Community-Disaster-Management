@@ -1,0 +1,10 @@
+import {fireEvent,render,screen,waitFor} from '@testing-library/react';
+import {beforeEach,expect,it,vi} from 'vitest';
+import {LiveResources} from './LiveResources';
+const save=vi.hoisted(()=>vi.fn());
+vi.mock('@/layout/AuthContext',()=>({useAuth:()=>({role:'resource_provider',session:{user:{id:'provider'},access_token:'test'},membership:{community_id:'community'}})}));
+vi.mock('@/lib/incidentBackend',async original=>({...await original<typeof import('@/lib/incidentBackend')>(),incidentRpc:async()=>({records:[],total:0})}));
+vi.mock('@/lib/logisticsBackend',async original=>({...await original<typeof import('@/lib/logisticsBackend')>(),saveResource:save}));
+beforeEach(()=>{save.mockReset();});
+it('shows real empty inventory and validates a new resource',async()=>{render(<LiveResources/>);expect(await screen.findByText('No matching resources')).toBeInTheDocument();fireEvent.click(screen.getByRole('button',{name:'Add resource'}));fireEvent.click(screen.getByRole('button',{name:'Save resource'}));expect(screen.getByText('Use a name of 2–150 characters.')).toBeInTheDocument();expect(save).not.toHaveBeenCalled();});
+it('prevents duplicate saves and shows success only after the backend resolves',async()=>{let done!:(value:unknown)=>void;save.mockImplementation(()=>new Promise(resolve=>{done=resolve;}));render(<LiveResources/>);fireEvent.click(screen.getByRole('button',{name:'Add resource'}));fireEvent.change(screen.getByLabelText(/Resource name/),{target:{value:'Clean water'}});const button=screen.getByRole('button',{name:'Save resource'});fireEvent.click(button);fireEvent.click(button);expect(save).toHaveBeenCalledTimes(1);expect(screen.queryByText('Inventory changes saved to the database.')).not.toBeInTheDocument();done({});await waitFor(()=>expect(screen.getByText('Inventory changes saved to the database.')).toBeInTheDocument());});

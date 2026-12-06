@@ -1,0 +1,11 @@
+{
+  "name": "community-matrix-database-validation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node session23.mjs && node session24.mjs && node session25.mjs && node session26.mjs && node session27.mjs && node session28.mjs && node session29.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.15"
+  }
+}

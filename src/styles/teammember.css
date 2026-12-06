@@ -1,0 +1,71 @@
+/* ===== Team Member Dashboard =====
+   Tokens only. Reuses the coordinator dashboard's .ops container, .status-hero, .incident-item, .alert-item, .qa and .timeline,
+   so the two dashboards look and behave the same; this file adds only what is specific to a team member. */
+
+/* Demo data is drawn with dashed panels; live data (DATA_SOURCE = 'live') keeps solid ones. */
+.tm[data-source='demo'] .card { border-style: dashed; border-color: var(--border-strong); }
+.tm[data-source='demo'] .card__header { border-bottom-style: dashed; }
+
+/* ---- Layout: DOM order = mobile priority (attention, incidents, requests, alerts, chat, team, activity) ---- */
+.tm-grid { display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
+.tm-area { min-width: 0; display: grid; gap: var(--sp-4); align-content: start; }
+.tm-area > .card { height: auto; }
+@container ops (min-width: 900px) {
+  .tm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5);
+    grid-template-areas: 'attention attention' 'incidents requests' 'alerts chat' 'team activity'; }
+  .tm-area--attention { grid-area: attention; } .tm-area--incidents { grid-area: incidents; } .tm-area--requests { grid-area: requests; }
+  .tm-area--alerts { grid-area: alerts; } .tm-area--chat { grid-area: chat; } .tm-area--team { grid-area: team; } .tm-area--activity { grid-area: activity; }
+}
+
+/* ---- Header ---- */
+.tm-meta dd + dd { margin-top: 2px; font-weight: 600; }
+.tm-meta__post { font-size: var(--fs-sm); }
+.tm-tools { align-items: stretch; }
+.tm-tools__row { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.tm-tools .field { min-width: 220px; }
+.tm-tools .field__label { color: inherit; }
+@container ops (min-width: 1000px) { .tm-tools { align-items: flex-end; } .tm-tools .field { width: 100%; } }
+
+/* ---- Panels ---- */
+.tm-task { border-left: 0; }
+.tm-post { margin: 0; padding: var(--sp-4) var(--sp-5); border-top: 1px solid var(--border); background: var(--surface-2); display: grid; gap: var(--sp-2); }
+.tm-post__title { display: flex; align-items: center; gap: 6px; font-size: var(--fs-sm); }
+.tm-reasons { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
+.tm-sub { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); font-size: var(--fs-sm); font-weight: 750; margin: 0 0 var(--sp-2); }
+.tm-empty { margin: 0; color: var(--text-2); font-size: var(--fs-sm); }
+.tm-team { display: grid; gap: var(--sp-5); }
+.tm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+.tm-list__row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); padding: var(--sp-2) 0; border-top: 1px solid var(--border); font-size: var(--fs-sm); }
+.tm-list__row:first-child { border-top: 0; }
+.tm-list__name { font-weight: 650; flex: 1 1 160px; min-width: 0; overflow-wrap: anywhere; }
+.tm-list__link { font-weight: 650; }
+.tm-list__detail { flex-basis: 100%; color: var(--text-2); overflow-wrap: anywhere; }
+
+/* ---- Team chat ---- */
+.tm-chat { display: grid; gap: var(--sp-3); }
+.tm-chat__unread { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.tm-broadcast { padding: var(--sp-3) var(--sp-4); border: 1.5px solid var(--s-info-solid); border-radius: var(--radius-md); background: var(--s-info-bg); color: var(--s-info-fg); font-size: var(--fs-sm); display: grid; gap: 4px; }
+.tm-broadcast__head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); font-weight: 750; }
+.tm-msgs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); max-height: 320px; overflow-y: auto; }
+.tm-msg { padding: var(--sp-2) var(--sp-3); border: 1px solid var(--border); border-left-width: 5px; border-radius: var(--radius-md); background: var(--surface-2); }
+.tm-msg--own { border-left-color: var(--primary); background: var(--surface); }
+.tm-msg--urgent { border-left-color: var(--s-high-solid); background: var(--s-high-bg); color: var(--s-high-fg); }
+.tm-msg__head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); font-size: var(--fs-sm); }
+.tm-msg__time { margin-left: auto; color: var(--text-3); font-size: var(--fs-xs); font-weight: 500; }
+.tm-msg__body { margin: 2px 0 0; overflow-wrap: anywhere; }
+.tm-compose { display: grid; gap: var(--sp-3); }
+.tm-compose__row { display: flex; align-items: flex-end; flex-wrap: wrap; gap: var(--sp-3); }
+.tm-compose__row .field { flex: 1 1 160px; }
+
+/* ---- Dialogs ---- */
+.tm-dialog { display: grid; gap: var(--sp-4); }
+.tm-dialog__badges { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin: 0; }
+.tm-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--sp-3); margin: 0; }
+.tm-fact dt { font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); }
+.tm-fact dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.tm-log { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); font-size: var(--fs-sm); }
+.tm-log li { display: flex; justify-content: space-between; gap: var(--sp-3); padding-bottom: var(--sp-2); border-bottom: 1px solid var(--border); }
+.tm-log time { color: var(--text-3); white-space: nowrap; }
+.tm-form { display: grid; gap: var(--sp-3); }
+.tm-limits { margin: 0; color: var(--text-2); font-size: var(--fs-sm); }
+.check__hint { display: block; color: var(--text-2); font-weight: 500; font-size: var(--fs-sm); }

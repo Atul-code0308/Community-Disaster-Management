@@ -1,0 +1,10 @@
+
+> community-disaster-alert-response-matrix@0.1.0 test
+> vitest run --maxWorkers=1 --testTimeout=15000 --reporter=json --outputFile=verification/session30-tests.json
+
+JSON report written to C:/Users/Pramod Maheshwari/Documents/Codex/2026-11-02/project-handover-community-disaster-alert-response/work/session30/cdarm/verification/session30-tests.json
+npm notice
+npm notice New major version of npm available! 11.17.0 -> 12.2.2
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.2
+npm notice To update run: npm install -g npm@12.2.2
+npm notice

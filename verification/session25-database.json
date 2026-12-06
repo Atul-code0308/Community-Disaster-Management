@@ -1,0 +1,22 @@
+{
+  "engine": "Disposable PGlite with Auth/Storage stubs. Concurrent client calls are engine-serialized, not a production PostgreSQL lock-wait test.",
+  "checks": [
+    "Applied 202611060001_security_roles_rls.sql",
+    "Applied 202611060002_account_status.sql",
+    "Applied 202611060003_account_role_types.sql",
+    "Applied 202611060004_role_registration.sql",
+    "Applied 202611060005_account_profile.sql",
+    "Applied 202611060006_public_help_tracking.sql",
+    "Applied 202611100001_incident_response.sql",
+    "Applied 202611100002_response_queries.sql",
+    "Applied 202611100003_responder_assignments.sql",
+    "Applied 202611100004_assignment_queries_and_matrix.sql",
+    "Applied 202611100005_inventory_shelter_operations.sql",
+    "Applied 202611100006_inventory_shelter_queries.sql",
+    "Resources persisted; provider ownership, cross-community isolation, search/filter and direct-write protection verified",
+    "Two competing allocation submissions cannot over-allocate; totals, reservations, cumulative fulfilment, release floors and stale stock edits verified",
+    "Expired stock rejected; Response Matrix shares one stock ledger without double deduction; shelter allocations supported",
+    "Closed operations reject increased allocations but allow safe release of unfulfilled stock",
+    "Own-shelter access, private contact/coordinates, approved capacity, over-occupancy/closure rejection, coordinator-only capacity changes, stale writes and occupancy history verified"
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "to": "2026-01-31",
+  "from": "2026-01-01",
+  "bucket": "day",
+  "charts": {
+    "help": [
+      {
+        "label": "provided",
+        "value": 1
+      },
+      {
+        "label": "received",
+        "value": 1
+      }
+    ],
+    "trend": [
+      {
+        "label": "2026-01-10",
+        "value": 2
+      },
+      {
+        "label": "2026-01-11",
+        "value": 1
+      }
+    ],
+    "shelters": [
+      {
+        "label": "closed",
+        "capacity": 5,
+        "occupied": 0
+      },
+      {
+        "label": "limited",
+        "capacity": 10,
+        "occupied": 7
+      },
+      {
+        "label": "open",
+        "capacity": 30,
+        "occupied": 0
+      }
+    ],
+    "resources": [
+      {
+        "unit": "boxes",
+        "total": 10,
+        "usable": 0,
+        "category": "food",
+        "allocated": 0,
+        "fulfilled": 0,
+        "remaining": 10
+      },
+      {
+        "unit": "kg",
+        "total": 20,
+        "usable": 15,
+        "category": "food",
+        "allocated": 5,
+        "fulfilled": 2,
+        "remaining": 15
+      },
+      {
+        "unit": "items",
+        "total": 10,
+        "usable": 10,
+        "category": "other",
+        "allocated": 0,
+        "fulfilled": 0,
+        "remaining": 10
+      }
+    ],
+    "categories": [
+      {
+        "label": "fire",
+        "value": 1
+      },
+      {
+        "label": "flood",
+        "value": 2
+      }
+    ],
+    "severities": [
+      {
+        "label": "critical",
+        "value": 1
+      },
+      {
+        "label": "high",
+        "value": 1
+      },
+      {
+        "label": "low",
+        "value": 1
+      }
+    ],
+    "assignments": [
+      {
+        "label": "completed",
+        "value": 2
+      }
+    ]
+  },
+  "command": {
+    "activity": [
+      {
+        "id": "33b619ef-52bd-43fd-8bb4-7353f8d3ac4c",
+        "href": "/alerts?alert=00000000-0000-4000-8000-000000000341",
+        "actor": "System / community member",
+        "summary": "Alert: published",
+        "actor_id": null,
+        "created_at": "2026-11-12T15:18:00.982+00:00"
+      },
+      {
+        "id": "d9ee6c50-40ef-477b-bfee-bf28d8818880",
+        "href": "/alerts?alert=00000000-0000-4000-8000-000000000340",
+        "actor": "System / community member",
+        "summary": "Alert: published",
+        "actor_id": null,
+        "created_at": "2026-11-12T15:18:00.982+00:00"
+      },
+      {
+        "id": "deb1b847-92f2-474f-8a1b-a5cbcb8443c2",
+        "href": "/alerts?alert=00000000-0000-4000-8000-000000000342",
+        "actor": "System / community member",
+        "summary": "Alert: draft",
+        "actor_id": null,
+        "created_at": "2026-11-12T15:18:00.982+00:00"
+      },
+      {
+        "id": "086dff95-62ef-4a06-93b7-10a2789da852",
+        "href": "/response-matrix?help=00000000-0000-4000-8000-000000000306",
+        "actor": "System / community member",
+        "summary": "Help request: provided",
+        "actor_id": null,
+        "created_at": "2026-11-12T15:18:00.913+00:00"
+      },
+      {
+        "id": "45ce1598-e071-4ddc-a47a-acbff60ec546",
+        "href": "/assignments",
+        "actor": "System / community member",
+        "summary": "Assignment: completed",
+        "actor_id": null,
+        "created_at": "2026-11-12T15:18:00.913+00:00"
+      },
+      {
+        "id": "6ec7c874-3c21-4bdf-bff6-28b3c0019521",
+        "href": "/response-matrix?incident=00000000-0000-4000-8000-000000000302",
+        "actor": "System / community member",
+        "summary": "Incident: submitted",
+        "actor_id": null,
+        "created_at": "2026-11-12T15:18:00.913+00:00"
+      },
+      {
+        "id": "8c734029-efab-42db-8e84-ce3e6ae32155",
+        "href": "/response-matrix?incident=00000000-0000-4000-8000-000000000303",
+        "actor": "System / community member",
+        "summary": "Incident: closed",
+        "actor_id": null,
+        "created_at": "2026-11-12T15:18:00.913+00:00"
+      },
+      {
+        "id": "bf1b8d05-f7fa-41cf-8d93-12ea9abea1c3",
+        "href": "/assignments",
+        "actor": "System / community member",
+        "summary": "Assignment: completed",
+        "actor_id": null,
+        "created_at": "2026-11-12T15:18:00.913+00:00"
+      },
+      {
+        "id": "c9f5517c-9757-4e60-8163-663c856bc748",
+        "href": "/response-matrix?incident=00000000-0000-4000-8000-000000000300",
+        "actor": "System / community member",
+        "summary": "Incident: in_progress",
+        "actor_id": null,
+        "created_at": "2026-11-12T15:18:00.913+00:00"
+      },
+      {
+        "id": "d630705c-bb59-4f6f-b799-deb6e3e1cc2a",
+        "href": "/response-matrix?help=00000000-0000-4000-8000-000000000305",
+        "actor": "System / community member",
+        "summary": "Help request: submitted",
+        "actor_id": null,
+        "created_at": "2026-11-12T15:18:00.913+00:00"
+      },
+      {
+        "id": "ecab671a-8580-4427-8243-4e009bea64d3",
+        "href": "/resources",
+        "actor": "System / community member",
+        "summary": "Resource: allocated",
+        "actor_id": null,
+        "created_at": "2026-11-12T15:18:00.913+00:00"
+      },
+      {
+        "id": "ed2b69ac-8927-4516-8f71-d46c83df59d5",
+        "href": "/response-matrix?incident=00000000-0000-4000-8000-000000000301",
+        "actor": "System / community member",
+        "summary": "Incident: resolved",
+        "actor_id": null,
+        "created_at": "2026-11-12T15:18:00.913+00:00"
+      }
+    ],
+    "incidents": [
+      {
+        "id": "00000000-0000-4000-8000-000000000300",
+        "title": "Flood A",
+        "priority": "critical",
+        "updated_at": "2026-11-12T15:18:00.913+00:00",
+        "workflow_status": "in_progress",
+        "reference_number": "INC-f41da500-0a4b-466e-953f-fa8ad718e4c6"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000302",
+        "title": "Flood C",
+        "priority": "low",
+        "updated_at": "2026-11-12T15:18:00.913+00:00",
+        "workflow_status": "submitted",
+        "reference_number": "INC-d454f835-4cac-4cb7-a75c-05b8ed5befc6"
+      }
+    ],
+    "shortages": [
+      {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "name": "Water",
+        "unit": "items",
+        "quantity": 10,
+        "expires_on": null,
+        "availability": "available"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000321",
+        "name": "Food kits",
+        "unit": "boxes",
+        "quantity": 10,
+        "expires_on": "2025-01-01",
+        "availability": "available"
+      }
+    ],
+    "pending_help": 2,
+    "stock_concerns": 2,
+    "critical_alerts": [
+      {
+        "id": "00000000-0000-4000-8000-000000000340",
+        "title": "Current critical warning",
+        "updated_at": "2026-11-12T15:18:00.982+00:00",
+        "affected_location": "QA river"
+      }
+    ],
+    "critical_alert_count": 1,
+    "unassigned_incidents": 2,
+    "active_incident_count": 2
+  },
+  "metrics": {
+    "incidents": 3,
+    "help_requests": 2,
+    "resource_items": 3,
+    "teams_approved": 1,
+    "response_sample": 2,
+    "teams_available": 1,
+    "active_incidents": 2,
+    "closed_incidents": 0,
+    "response_minutes": 20,
+    "shelter_capacity": 40,
+    "shelter_occupied": 7,
+    "response_excluded": 1,
+    "active_assignments": 0,
+    "resolved_incidents": 1,
+    "volunteers_approved": 1,
+    "resource_allocations": 1,
+    "volunteers_available": 0,
+    "volunteer_participants": 1,
+    "resource_available_items": 2
+  },
+  "community": "Test community",
+  "generated_at": "2026-11-12T15:18:00.996+00:00"
+}

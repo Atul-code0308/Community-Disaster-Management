@@ -1,0 +1,25 @@
+{
+  "engine": "Isolated PGlite PostgreSQL",
+  "checks": [
+    "Applied 202611060001_security_roles_rls.sql",
+    "Applied 202611060002_account_status.sql",
+    "Applied 202611060003_account_role_types.sql",
+    "Applied 202611060004_role_registration.sql",
+    "Applied 202611060005_account_profile.sql",
+    "Applied 202611060006_public_help_tracking.sql",
+    "Applied 202611100001_incident_response.sql",
+    "Applied 202611100002_response_queries.sql",
+    "Applied 202611100003_responder_assignments.sql",
+    "Applied 202611100004_assignment_queries_and_matrix.sql",
+    "Applied 202611100005_inventory_shelter_operations.sql",
+    "Applied 202611100006_inventory_shelter_queries.sql",
+    "Applied 202611110001_alerts_notifications.sql",
+    "Applied 202611110002_operational_notifications.sql",
+    "Applied 202611110003_map_location_services.sql",
+    "Applied 202611120001_conversations_realtime.sql",
+    "Applied 202611120002_operational_analytics.sql",
+    "Exact aggregate fixtures: 3 incidents, 2 active, 1 resolved, 2 help requests, first-acceptance mean 20 minutes across 2 incidents; duplicate/negative histories excluded; distinct volunteer participation",
+    "Analytics reconciled with independent SQL counts, stock quantities and approved intake capacity; units kept separate and closed capacity excluded from available intake",
+    "Inclusive UTC boundaries, all-time/month buckets, empty/null results, current snapshot independence, invalid dates, coordinator/community/anonymous/suspension permissions"
+  ]
+}

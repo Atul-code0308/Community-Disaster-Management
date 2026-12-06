@@ -1,0 +1,19 @@
+{
+  "engine": "Local PGlite; Auth/Storage test doubles; pgcrypto extension statement skipped",
+  "checks": [
+    "Applied 202611060001_security_roles_rls.sql",
+    "Applied 202611060002_account_status.sql",
+    "Applied 202611060003_account_role_types.sql",
+    "Applied 202611060004_role_registration.sql",
+    "Applied 202611060005_account_profile.sql",
+    "Applied 202611060006_public_help_tracking.sql",
+    "Applied 202611100001_incident_response.sql",
+    "Applied 202611100002_response_queries.sql",
+    "Incident persisted, unique reference generated, repeat submission idempotent, invalid coordinates rolled back",
+    "Unverified, non-coordinator, cross-community and direct REST mutations denied",
+    "All seven lifecycle states, complete history, verified assignments, shelter and atomic inventory allocation persisted; stale edits and invalid allocations rejected",
+    "Allocation release restores inventory; foreign coordinator writes and anonymous submissions denied",
+    "Unified incident/help query, literal search, filters, pagination and public-help status sync verified; list excludes contacts and tracking secrets",
+    "Private attachment linkage/read permissions, suspended access denial and immutable history verified against SQL roles"
+  ]
+}

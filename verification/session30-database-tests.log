@@ -1,0 +1,61 @@
+
+> test
+> node session23.mjs && node session24.mjs && node session25.mjs && node session26.mjs && node session27.mjs && node session28.mjs && node session29.mjs
+
+Applied 202611060001_security_roles_rls.sql
+Applied 202611060002_account_status.sql
+Applied 202611060003_account_role_types.sql
+Applied 202611060004_role_registration.sql
+Applied 202611060005_account_profile.sql
+Applied 202611060006_public_help_tracking.sql
+Applied 202611100001_incident_response.sql
+Applied 202611100002_response_queries.sql
+Incident persisted, unique reference generated, repeat submission idempotent, invalid coordinates rolled back
+Unverified, non-coordinator, cross-community and direct REST mutations denied
+All seven lifecycle states, complete history, verified assignments, shelter and atomic inventory allocation persisted; stale edits and invalid allocations rejected
+Allocation release restores inventory; foreign coordinator writes and anonymous submissions denied
+Unified incident/help query, literal search, filters, pagination and public-help status sync verified; list excludes contacts and tracking secrets
+Private attachment linkage/read permissions, suspended access denial and immutable history verified against SQL roles
+Applied 202611060001_security_roles_rls.sql
+Applied 202611060002_account_status.sql
+Applied 202611060003_account_role_types.sql
+Applied 202611060004_role_registration.sql
+Applied 202611060005_account_profile.sql
+Applied 202611060006_public_help_tracking.sql
+Applied 202611100001_incident_response.sql
+Applied 202611100002_response_queries.sql
+Applied 202611100003_responder_assignments.sql
+Applied 202611100004_assignment_queries_and_matrix.sql
+Pending rescue teams denied; only coordinators approve; eligible offer persisted; idempotent retry and duplicate/overlapping offers enforced
+Volunteer self-only profile/skills/availability persist; unavailable/unverified eligibility, foreign assignment writes, cross-tenant reads, direct table writes and history forgery denied
+Accept/start/complete sequence, decline reason, responsible-user history, stale-version conflicts, completed activities and matrix terminal-state projections verified
+Off-duty availability blocks new offers, suspended teams cannot act, coordinators can cancel with a reason
+Response Matrix offers, help-linked tasks, atomic rollback across resources and assignments, and coordinator completion confirmation passed
+Reoffering the same responder after a completed task creates a new offer, not a stale association
+Approved registration skills/service area initialize the profile; availability requires explicit opt-in; suspended users denied
+Applied 202611060001_security_roles_rls.sql
+Applied 202611060002_account_status.sql
+Applied 202611060003_account_role_types.sql
+Applied 202611060004_role_registration.sql
+Applied 202611060005_account_profile.sql
+Applied 202611060006_public_help_tracking.sql
+Applied 202611100001_incident_response.sql
+Applied 202611100002_response_queries.sql
+Applied 202611100003_responder_assignments.sql
+Applied 202611100004_assignment_queries_and_matrix.sql
+Applied 202611100005_inventory_shelter_operations.sql
+Applied 202611100006_inventory_shelter_queries.sql
+Resources persisted; provider ownership, cross-community isolation, search/filter and direct-write protection verified
+Two competing allocation submissions cannot over-allocate; totals, reservations, cumulative fulfilment, release floors and stale stock edits verified
+Expired stock rejected; Response Matrix shares one stock ledger without double deduction; shelter allocations supported
+Closed operations reject increased allocations but allow safe release of unfulfilled stock
+Own-shelter access, private contact/coordinates, approved capacity, over-occupancy/closure rejection, coordinator-only capacity changes, stale writes and occupancy history verified
+{"passed":20,"checks":["Applied 202611060001_security_roles_rls.sql","Applied 202611060002_account_status.sql","Applied 202611060003_account_role_types.sql","Applied 202611060004_role_registration.sql","Applied 202611060005_account_profile.sql","Applied 202611060006_public_help_tracking.sql","Applied 202611100001_incident_response.sql","Applied 202611100002_response_queries.sql","Applied 202611100003_responder_assignments.sql","Applied 202611100004_assignment_queries_and_matrix.sql","Applied 202611100005_inventory_shelter_operations.sql","Applied 202611100006_inventory_shelter_queries.sql","Applied 202611110001_alerts_notifications.sql","Applied 202611110002_operational_notifications.sql","Coordinator publishing, draft invisibility, scope isolation, stale writes, acknowledgement and notification ownership/read-unread tested","Published updates invalidate acknowledgement; closed alerts cannot republish","Private messages and transactional notifications: recipient isolation and retry deduplication verified","Assignment offer/accept, resource allocation, shelter occupancy, help update and rejected-applicant notification producers verified","Effective expiration, acknowledgement rejection and trusted-only expiry sweep verified","Incident producer persists notifications; suspension immediately revokes alert/notification reads"]}
+{"checks":["Applied 202611060001_security_roles_rls.sql","Applied 202611060002_account_status.sql","Applied 202611060003_account_role_types.sql","Applied 202611060004_role_registration.sql","Applied 202611060005_account_profile.sql","Applied 202611060006_public_help_tracking.sql","Applied 202611100001_incident_response.sql","Applied 202611100002_response_queries.sql","Applied 202611100003_responder_assignments.sql","Applied 202611100004_assignment_queries_and_matrix.sql","Applied 202611100005_inventory_shelter_operations.sql","Applied 202611100006_inventory_shelter_queries.sql","Applied 202611110001_alerts_notifications.sql","Applied 202611110002_operational_notifications.sql","Applied 202611110003_map_location_services.sql","Coordinator viewport persists real coordinates; ordinary members, reporters and anonymous users cannot read private incident/help points; cross-community access denied","Active assignment grants map coordinates; cancelling the assignment removes that access","Provider ownership, stale writes and default-private coordinates enforced; explicit sharing enables nearby resource search; nearby shelter/distance calculations validated","Only approved rescue teams receive private manual positions; coordinator-defined alert areas and viewport/layer/severity/category filters verified","Antimeridian viewport and suspended-member access tested; no external geocoding/GPS service implied"]}
+{"checks":["Applied 202611060001_security_roles_rls.sql","Applied 202611060002_account_status.sql","Applied 202611060003_account_role_types.sql","Applied 202611060004_role_registration.sql","Applied 202611060005_account_profile.sql","Applied 202611060006_public_help_tracking.sql","Applied 202611100001_incident_response.sql","Applied 202611100002_response_queries.sql","Applied 202611100003_responder_assignments.sql","Applied 202611100004_assignment_queries_and_matrix.sql","Applied 202611100005_inventory_shelter_operations.sql","Applied 202611100006_inventory_shelter_queries.sql","Applied 202611110001_alerts_notifications.sql","Applied 202611110002_operational_notifications.sql","Applied 202611110003_map_location_services.sql","Applied 202611120001_conversations_realtime.sql","Existing Session 26 message ID, body, timestamp, chronological sequence and two-person membership preserved","Private membership, cross-community and anonymous denial; authenticated sender; persistent idempotent messages and read receipts","Coordinator-created groups, creator-controlled membership, removed and suspended member denial, no coordinator bypass of private membership","Bounded cursor history, conversation search, legacy sender integration, private notification links and owned signal RLS","Every requested operational notification category produces an owned Realtime invalidation signal"]}
+{"checks":["Applied 202611060001_security_roles_rls.sql","Applied 202611060002_account_status.sql","Applied 202611060003_account_role_types.sql","Applied 202611060004_role_registration.sql","Applied 202611060005_account_profile.sql","Applied 202611060006_public_help_tracking.sql","Applied 202611100001_incident_response.sql","Applied 202611100002_response_queries.sql","Applied 202611100003_responder_assignments.sql","Applied 202611100004_assignment_queries_and_matrix.sql","Applied 202611100005_inventory_shelter_operations.sql","Applied 202611100006_inventory_shelter_queries.sql","Applied 202611110001_alerts_notifications.sql","Applied 202611110002_operational_notifications.sql","Applied 202611110003_map_location_services.sql","Applied 202611120001_conversations_realtime.sql","Applied 202611120002_operational_analytics.sql","Exact aggregate fixtures: 3 incidents, 2 active, 1 resolved, 2 help requests, first-acceptance mean 20 minutes across 2 incidents; duplicate/negative histories excluded; distinct volunteer participation","Analytics reconciled with independent SQL counts, stock quantities and approved intake capacity; units kept separate and closed capacity excluded from available intake","Inclusive UTC boundaries, all-time/month buckets, empty/null results, current snapshot independence, invalid dates, coordinator/community/anonymous/suspension permissions"]}
+npm notice
+npm notice New major version of npm available! 11.17.0 -> 12.2.2
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.2
+npm notice To update run: npm install -g npm@12.2.2
+npm notice

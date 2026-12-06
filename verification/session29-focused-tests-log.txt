@@ -1,0 +1,5 @@
+
+> community-disaster-alert-response-matrix@0.1.0 test
+> vitest run src/lib/analyticsBackend.test.ts src/components/assignments/AssignmentWorkspace.test.tsx --maxWorkers=1 --reporter=json --outputFile=verification/session29-focused-tests.json
+
+JSON report written to C:/Users/Pramod Maheshwari/Documents/Codex/2026-11-02/project-handover-community-disaster-alert-response/work/session29/cdarm/verification/session29-focused-tests.json

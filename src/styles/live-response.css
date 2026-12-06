@@ -1,0 +1,11 @@
+.live-response-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:var(--space-4,1rem); }
+.live-reference { overflow-wrap:anywhere; font-weight:600; }
+.live-facts { display:grid; grid-template-columns:minmax(90px,1fr) 2fr; gap:.5rem; }
+.live-facts dt { font-weight:600; }
+.live-facts dd { margin:0; overflow-wrap:anywhere; }
+.live-pagination { display:flex; align-items:center; justify-content:space-between; gap:.5rem; flex-wrap:wrap; }
+.live-editor { min-width:0; border:1px solid var(--border); padding:1rem; border-radius:var(--radius-md,8px); }
+.live-editor > * { margin-block:.75rem; }
+.live-volunteer { display:flex; align-items:center; gap:.5rem; padding:.5rem; }
+.live-history { padding-inline-start:1.5rem; }
+.live-history li { padding:.75rem; border-inline-start:2px solid var(--border); overflow-wrap:anywhere; }

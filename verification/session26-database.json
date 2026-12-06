@@ -1,0 +1,25 @@
+{
+  "engine": "PGlite PostgreSQL (local Auth/Storage stubs)",
+  "checks": [
+    "Applied 202611060001_security_roles_rls.sql",
+    "Applied 202611060002_account_status.sql",
+    "Applied 202611060003_account_role_types.sql",
+    "Applied 202611060004_role_registration.sql",
+    "Applied 202611060005_account_profile.sql",
+    "Applied 202611060006_public_help_tracking.sql",
+    "Applied 202611100001_incident_response.sql",
+    "Applied 202611100002_response_queries.sql",
+    "Applied 202611100003_responder_assignments.sql",
+    "Applied 202611100004_assignment_queries_and_matrix.sql",
+    "Applied 202611100005_inventory_shelter_operations.sql",
+    "Applied 202611100006_inventory_shelter_queries.sql",
+    "Applied 202611110001_alerts_notifications.sql",
+    "Applied 202611110002_operational_notifications.sql",
+    "Coordinator publishing, draft invisibility, scope isolation, stale writes, acknowledgement and notification ownership/read-unread tested",
+    "Published updates invalidate acknowledgement; closed alerts cannot republish",
+    "Private messages and transactional notifications: recipient isolation and retry deduplication verified",
+    "Assignment offer/accept, resource allocation, shelter occupancy, help update and rejected-applicant notification producers verified",
+    "Effective expiration, acknowledgement rejection and trusted-only expiry sweep verified",
+    "Incident producer persists notifications; suspension immediately revokes alert/notification reads"
+  ]
+}

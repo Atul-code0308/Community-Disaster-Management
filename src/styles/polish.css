@@ -1,0 +1,21 @@
+/* Session 29: shared refinements using the established tokens. */
+.workspace-identity{display:flex;flex-direction:column;gap:2px;max-width:34rem;overflow-wrap:anywhere}.workspace-identity span{font-size:var(--fs-xs);color:var(--text-2)}
+.module-results{list-style:none;margin:0;padding:var(--sp-2);display:grid;gap:var(--sp-1)}.module-results a{display:block;padding:var(--sp-3);min-height:44px;border-radius:var(--radius-md)}.module-results a:hover{background:var(--surface-2)}
+.backend-command-mode{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-3);padding:var(--sp-4);background:var(--surface-2);border-bottom:2px solid var(--border-strong)}.backend-command-mode span{flex:1 1 260px}
+.page h1{font-size:clamp(1.5rem,3vw,var(--fs-2xl))}.page__header>*{min-width:0}.page__actions{align-items:center}
+.field,.card,.stat-card,.form-grid>*{min-width:0}.field__hint,.field__error,.card p,.stat-card__context{overflow-wrap:anywhere}
+.field__label{line-height:1.4}.form-note{overflow-wrap:anywhere}.btn{white-space:normal;overflow-wrap:anywhere;text-align:center}.btn:disabled{cursor:not-allowed}
+summary{cursor:pointer;min-height:36px;padding-block:var(--sp-1)}progress{width:100%;max-width:100%;height:14px;accent-color:var(--primary)}
+.modal__body{overscroll-behavior:contain}.modal__footer .btn{min-height:44px}.modal__header{min-width:0}.modal__title{overflow-wrap:anywhere}
+.control[aria-invalid=true]{background:var(--surface)}.chart-table__scroll:focus-visible{outline-offset:-3px}.chart-table th,.chart-table td{padding:var(--sp-2)}
+@media(max-width:767px){.page{padding:var(--sp-4) var(--sp-3) var(--sp-6)}.page__header{gap:var(--sp-3)}.page__actions{width:100%}.page__actions>*{flex:1 1 140px}.topbar{position:relative}.topbar__actions{margin-left:auto}.workspace-identity{max-width:100%}.btn,.icon-btn{min-height:44px}.control{font-size:16px}.assignment-toolbar>.btn{flex:1 1 140px}.modal__header,.modal__body,.modal__footer{padding:var(--sp-3)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media(max-width:767px){.page .assignment-toolbar>.btn{flex:1 1 140px;min-width:100px}.page .assignment-toolbar>.field{flex:1 1 230px}.page nav.assignment-toolbar{display:grid;grid-template-columns:1fr 1fr}.page nav.assignment-toolbar>span{grid-row:1;grid-column:1 / -1;text-align:center}}
+
+/* Keep registration step connectors inside their step on narrow screens. */
+.registration-steps li{position:relative}
+.registration-page{grid-template-columns:minmax(0,1fr)}
+.registration-card{min-width:0}
+.connectivity-banner{display:flex;align-items:center;gap:10px;padding:10px max(var(--sp-4),env(safe-area-inset-left,0px));font-size:var(--fs-sm);line-height:1.4;border-bottom:1px solid}.connectivity-banner span{min-width:0;overflow-wrap:anywhere}.connectivity-banner strong{font-weight:800}.connectivity-banner--offline{color:var(--s-critical-fg);background:var(--s-critical-bg);border-color:var(--s-critical-border)}.connectivity-banner--restored{color:var(--s-safe-fg);background:var(--s-safe-bg);border-color:var(--s-safe-border)}.connectivity-banner button{margin-left:auto;flex:0 0 auto;min-height:36px;padding:6px 10px;border:1px solid currentColor;border-radius:var(--radius-sm);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+

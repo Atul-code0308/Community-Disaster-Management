@@ -1,0 +1,5 @@
+[functions.register-application]
+verify_jwt = false
+
+[functions.public-help]
+verify_jwt = false

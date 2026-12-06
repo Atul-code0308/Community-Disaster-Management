@@ -1,0 +1,25 @@
+{
+  "engine": "PGlite PostgreSQL with Auth/Storage test schemas; no PostGIS extension installed",
+  "checks": [
+    "Applied 202611060001_security_roles_rls.sql",
+    "Applied 202611060002_account_status.sql",
+    "Applied 202611060003_account_role_types.sql",
+    "Applied 202611060004_role_registration.sql",
+    "Applied 202611060005_account_profile.sql",
+    "Applied 202611060006_public_help_tracking.sql",
+    "Applied 202611100001_incident_response.sql",
+    "Applied 202611100002_response_queries.sql",
+    "Applied 202611100003_responder_assignments.sql",
+    "Applied 202611100004_assignment_queries_and_matrix.sql",
+    "Applied 202611100005_inventory_shelter_operations.sql",
+    "Applied 202611100006_inventory_shelter_queries.sql",
+    "Applied 202611110001_alerts_notifications.sql",
+    "Applied 202611110002_operational_notifications.sql",
+    "Applied 202611110003_map_location_services.sql",
+    "Coordinator viewport persists real coordinates; ordinary members, reporters and anonymous users cannot read private incident/help points; cross-community access denied",
+    "Active assignment grants map coordinates; cancelling the assignment removes that access",
+    "Provider ownership, stale writes and default-private coordinates enforced; explicit sharing enables nearby resource search; nearby shelter/distance calculations validated",
+    "Only approved rescue teams receive private manual positions; coordinator-defined alert areas and viewport/layer/severity/category filters verified",
+    "Antimeridian viewport and suspended-member access tested; no external geocoding/GPS service implied"
+  ]
+}

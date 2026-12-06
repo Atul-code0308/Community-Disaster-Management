@@ -1,0 +1,12 @@
+.assignment-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:1rem; }
+.assignment-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem; }
+.assignment-toolbar > .field { flex:1; min-width:180px; }
+.assignment-card { overflow-wrap:anywhere; }
+.assignment-card progress { width:100%; height:1.25rem; accent-color:var(--accent); }
+.assignment-instructions { white-space:pre-wrap; }
+.assignment-editor { border:0; padding:0; min-width:0; display:grid; gap:1rem; }
+.assignment-history { padding-inline-start:1.25rem; }
+.assignment-history li { padding-block:.75rem; border-bottom:1px solid var(--border); }
+@media(max-width:600px) { .assignment-card .btn,.assignment-toolbar .btn { min-height:48px; flex:1; } }
+
+.assignment-profiles > summary { cursor:pointer; padding-block:1rem; min-height:48px; font-weight:600; }

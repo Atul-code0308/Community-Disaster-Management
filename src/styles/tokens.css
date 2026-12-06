@@ -1,0 +1,95 @@
+/* ===== Design tokens — Community Disaster Alert & Response Matrix =====
+   Status palette: critical / high / warning / info / safe / inactive.
+   Each has --s-{name}-solid (fills, icons), -bg (tint), -fg (text on tint), -border.
+   Status is NEVER conveyed by color alone: always pair with icon + label (see StatusBadge). */
+:root {
+  --font-sans: 'Public Sans Variable', 'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fs-xs: 0.8125rem; --fs-sm: 0.875rem; --fs-md: 1rem; --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem; --fs-2xl: 1.75rem; --fs-3xl: 2.25rem;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px; --radius-pill: 999px;
+  --sidebar-w: 264px; --header-h: 64px; --bottom-nav-h: 60px; --content-max: 1360px;
+
+  color-scheme: light;
+  --bg: #f1f3f5; --surface: #ffffff; --surface-2: #f6f7f9; --surface-3: #e9edf1;
+  --border: #d3d9e0; --border-strong: #8b98a6;
+  --text: #111c27; --text-2: #414e5b; --text-3: #576573;
+  --primary: #111c27; --on-primary: #ffffff; --primary-hover: #26384a;
+  --danger-btn: #b42318; --danger-btn-hover: #912018;
+  --focus: #1d4ed8; --overlay: rgba(9, 16, 24, 0.6);
+  --shadow-1: 0 1px 2px rgba(17, 28, 39, 0.08); --shadow-2: 0 10px 30px rgba(17, 28, 39, 0.18);
+
+  /* Sidebar stays dark in both themes: a consistent "operations desk" anchor */
+  --nav-bg: #0f1923; --nav-text: #c8d2dc; --nav-muted: #8e9dac; --nav-hover: #1a2836;
+  --nav-active-bg: #233548; --nav-active-text: #ffffff; --nav-border: #24323f;
+
+  --s-critical-solid: #b42318; --s-critical-bg: #fee4e2; --s-critical-fg: #7a271a; --s-critical-border: #f4a09a;
+  --s-high-solid: #c2410c;     --s-high-bg: #ffe6d1;     --s-high-fg: #7c2d0b;     --s-high-border: #f5a978;
+  --s-warning-solid: #a16207;  --s-warning-bg: #fef0c7;  --s-warning-fg: #5f4400;  --s-warning-border: #f0c14b;
+  --s-info-solid: #1d4ed8;     --s-info-bg: #dbeafe;     --s-info-fg: #1e3a8a;     --s-info-border: #93b8f5;
+  --s-safe-solid: #157f3c;     --s-safe-bg: #dcfce7;     --s-safe-fg: #14532d;     --s-safe-border: #86d9a4;
+  --s-inactive-solid: #5f6b78; --s-inactive-bg: #e9edf1; --s-inactive-fg: #3a4550; --s-inactive-border: #c1c9d2;
+  /* Chart palette (Analytics). Categorical series 1-7; every series is also told apart by a pattern + legend label, never colour alone. */
+  --chart-1: #2459c7; --chart-2: #c2410c; --chart-3: #0f766e; --chart-4: #7c3aed; --chart-5: #a16207; --chart-6: #be185d; --chart-7: #475569;
+  --chart-grid: #d3d9e0; --chart-axis: #576573; --chart-hatch: rgba(255, 255, 255, 0.55);
+
+  /* Emergency mode (see layout/EmergencyModeContext.tsx). The banner is the same strong red/white in both themes. */
+  --em-bg: #8f1d14; --em-bg-2: #a82016; --em-fg: #ffffff; --em-fg-2: #ffe4e1; --em-border: #ffb4ad; --em-focus: #ffffff;
+}
+
+/* Dark theme. Explicit data-theme wins; with no explicit choice we follow the OS. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0a1119; --surface: #121d29; --surface-2: #182636; --surface-3: #21303f;
+  --border: #2b3b4c; --border-strong: #5b6c7e;
+  --text: #eef2f6; --text-2: #b8c3ce; --text-3: #95a3b1;
+  --primary: #eef2f6; --on-primary: #0a1119; --primary-hover: #cfd8e1;
+  --danger-btn: #d92d20; --danger-btn-hover: #f04438;
+  --focus: #7fb0ff; --overlay: rgba(0, 0, 0, 0.7);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4); --shadow-2: 0 10px 30px rgba(0, 0, 0, 0.55);
+  --nav-bg: #0c141c; --nav-hover: #16222e; --nav-active-bg: #1f3144; --nav-border: #1d2a37;
+  --s-critical-solid: #f97066; --s-critical-bg: #4a1512; --s-critical-fg: #ffc2bc; --s-critical-border: #93261c;
+  --s-high-solid: #fb923c;     --s-high-bg: #4a2110;     --s-high-fg: #ffd0ad;     --s-high-border: #9a4a1f;
+  --s-warning-solid: #fbbf24;  --s-warning-bg: #40300a;  --s-warning-fg: #fde59a;  --s-warning-border: #8a6a10;
+  --s-info-solid: #7fb0ff;     --s-info-bg: #12274f;     --s-info-fg: #c3daff;     --s-info-border: #2f56a8;
+  --s-safe-solid: #4ade80;     --s-safe-bg: #0f3a20;     --s-safe-fg: #b3f5c8;     --s-safe-border: #1f7a43;
+  --s-inactive-solid: #9aa7b4; --s-inactive-bg: #26303a; --s-inactive-fg: #c8d0d8; --s-inactive-border: #3d4955;
+  --chart-1: #7fb0ff; --chart-2: #fb923c; --chart-3: #2dd4bf; --chart-4: #b794f6; --chart-5: #fbbf24; --chart-6: #f472b6; --chart-7: #94a3b8;
+  --chart-grid: #2b3b4c; --chart-axis: #95a3b1; --chart-hatch: rgba(10, 17, 25, 0.55);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not([data-theme='dark']) {
+    color-scheme: dark;
+    --bg: #0a1119; --surface: #121d29; --surface-2: #182636; --surface-3: #21303f;
+    --border: #2b3b4c; --border-strong: #5b6c7e;
+    --text: #eef2f6; --text-2: #b8c3ce; --text-3: #95a3b1;
+    --primary: #eef2f6; --on-primary: #0a1119; --primary-hover: #cfd8e1;
+    --danger-btn: #d92d20; --danger-btn-hover: #f04438;
+    --focus: #7fb0ff; --overlay: rgba(0, 0, 0, 0.7);
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4); --shadow-2: 0 10px 30px rgba(0, 0, 0, 0.55);
+    --nav-bg: #0c141c; --nav-hover: #16222e; --nav-active-bg: #1f3144; --nav-border: #1d2a37;
+    --s-critical-solid: #f97066; --s-critical-bg: #4a1512; --s-critical-fg: #ffc2bc; --s-critical-border: #93261c;
+    --s-high-solid: #fb923c;     --s-high-bg: #4a2110;     --s-high-fg: #ffd0ad;     --s-high-border: #9a4a1f;
+    --s-warning-solid: #fbbf24;  --s-warning-bg: #40300a;  --s-warning-fg: #fde59a;  --s-warning-border: #8a6a10;
+    --s-info-solid: #7fb0ff;     --s-info-bg: #12274f;     --s-info-fg: #c3daff;     --s-info-border: #2f56a8;
+    --s-safe-solid: #4ade80;     --s-safe-bg: #0f3a20;     --s-safe-fg: #b3f5c8;     --s-safe-border: #1f7a43;
+    --s-inactive-solid: #9aa7b4; --s-inactive-bg: #26303a; --s-inactive-fg: #c8d0d8; --s-inactive-border: #3d4955;
+    --chart-1: #7fb0ff; --chart-2: #fb923c; --chart-3: #2dd4bf; --chart-4: #b794f6; --chart-5: #fbbf24; --chart-6: #f472b6; --chart-7: #94a3b8;
+    --chart-grid: #2b3b4c; --chart-axis: #95a3b1; --chart-hatch: rgba(10, 17, 25, 0.55);
+  }
+}
+
+/* ===== Emergency mode: stronger contrast + slightly larger type. Applied by <html data-emergency="on">.
+   Three blocks (light / explicit dark / OS dark) because the theme blocks above use different specificities. ===== */
+:root[data-emergency='on'] {
+  --fs-xs: 0.875rem; --fs-sm: 0.9375rem; --fs-md: 1.0625rem; --fs-lg: 1.1875rem;
+  --text-2: #1b2631; --text-3: #2c3a47; --border: #8b98a6; --border-strong: #4f5f6e;
+}
+:root[data-emergency='on'][data-theme='dark'] {
+  --text-2: #e3e9ef; --text-3: #cbd5de; --border: #5b6c7e; --border-strong: #8d9eb0;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-emergency='on']:not([data-theme='light']):not([data-theme='dark']) {
+    --text-2: #e3e9ef; --text-3: #cbd5de; --border: #5b6c7e; --border-strong: #8d9eb0;
+  }
+}

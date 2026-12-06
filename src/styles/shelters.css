@@ -1,0 +1,50 @@
+/* ===== Shelter Management =====  Tokens only. Reuses the Dashboard's .meter and the Live Map's .tags. */
+.sm { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+.sm-summary { display: grid; gap: var(--sp-3); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sm-summary .stat-card { padding: var(--sp-3) var(--sp-4); }
+@media (min-width: 900px) { .sm-summary { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.sm-toolbar { display: flex; flex-direction: column; gap: var(--sp-3); align-items: stretch; }
+.sm-toolbar > .btn { align-self: flex-start; }
+.sm-fields { display: grid; gap: var(--sp-3); grid-template-columns: minmax(0, 1fr); align-items: end; }
+.sm-check { align-self: center; }
+@media (min-width: 700px) { .sm-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .sm-fields { grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)); } .sm-fields .sm-check { grid-column: 1 / -1; } }
+
+.sm-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
+
+.scard { display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-4); background: var(--surface); border: 1.5px solid var(--border); border-left-width: 8px; border-radius: var(--radius-md); box-shadow: var(--shadow-1); min-width: 0; }
+.scard--safe { border-left-color: var(--s-safe-solid); }
+.scard--warning { border-left-color: var(--s-warning-solid); }
+.scard--critical { border-left-color: var(--s-critical-solid); background: var(--s-critical-bg); }
+.scard--inactive { border-left-color: var(--s-inactive-solid); background: var(--surface-2); border-style: dashed; border-left-style: solid; }
+.scard__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; }
+.scard__title { min-width: 0; flex: 1 1 200px; }
+.scard__name { font-size: var(--fs-lg); font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.scard__addr { display: flex; align-items: flex-start; gap: 6px; margin-top: 2px; color: var(--text-2); font-size: var(--fs-sm); }
+.scard__addr svg { margin-top: 2px; flex: none; }
+.scard__nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); margin: 0; }
+.scard__nums dt { color: var(--text-3); font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.scard--critical .scard__nums dt { color: var(--s-critical-fg); }
+.scard__nums dd { margin: 0; font-size: var(--fs-xl); font-weight: 800; font-variant-numeric: tabular-nums; }
+.scard__nums dd small { font-size: var(--fs-sm); font-weight: 600; color: var(--text-2); }
+.scard__nums .is-key dd { font-weight: 900; }
+.scard__nums .is-zero dd { color: var(--text-3); }
+.scard__note { display: flex; align-items: flex-start; gap: 8px; padding: var(--sp-2) var(--sp-3); background: var(--surface); border: 1.5px solid var(--border-strong); border-radius: var(--radius-md); font-size: var(--fs-sm); }
+.scard__note svg { flex: none; margin-top: 2px; }
+.scard__note--crit { color: var(--s-critical-fg); border-color: var(--s-critical-solid); }
+.scard__facts { display: grid; gap: var(--sp-3); margin: 0; padding-top: var(--sp-3); border-top: 1px solid var(--border); }
+.scard__facts dt { color: var(--text-3); font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+.scard__facts dd { margin: 0; font-size: var(--fs-sm); overflow-wrap: anywhere; }
+.scard__sub { display: block; color: var(--text-2); font-size: var(--fs-xs); }
+.scard__phone { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; margin-top: 4px; font-weight: 700; }
+@media (pointer: coarse) { .scard__phone { min-height: 44px; } }
+.scard__actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: auto; }
+.scard__actions .btn { flex: 1 1 140px; }
+
+/* Occupancy */
+.occ { display: grid; gap: 4px; }
+.occ__meter { position: relative; overflow: visible; }
+.occ__meter .meter__fill { display: block; }
+.occ__tick { position: absolute; top: -3px; bottom: -3px; left: 85%; width: 2px; background: var(--text-2); }
+.occ__text { font-size: var(--fs-xs); color: var(--text-2); }

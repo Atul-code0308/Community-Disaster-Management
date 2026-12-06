@@ -1,0 +1,134 @@
+[
+  {
+    "file": "README.md",
+    "change": "modified"
+  },
+  {
+    "file": "docs/SESSION29-ANALYTICS.md",
+    "change": "created"
+  },
+  {
+    "file": "scripts/session29-browser.mjs",
+    "change": "created"
+  },
+  {
+    "file": "scripts/session29-postgres.mjs",
+    "change": "created"
+  },
+  {
+    "file": "src/App.roleRouting.test.tsx",
+    "change": "modified"
+  },
+  {
+    "file": "src/main.tsx",
+    "change": "modified"
+  },
+  {
+    "file": "src/components/analytics/liveAnalytics.css",
+    "change": "created"
+  },
+  {
+    "file": "src/components/analytics/LiveAnalytics.tsx",
+    "change": "created"
+  },
+  {
+    "file": "src/components/assignments/AssignmentWorkspace.test.tsx",
+    "change": "modified"
+  },
+  {
+    "file": "src/components/assignments/AssignmentWorkspace.tsx",
+    "change": "modified"
+  },
+  {
+    "file": "src/components/dashboard/LiveCommandCenter.tsx",
+    "change": "created"
+  },
+  {
+    "file": "src/components/logistics/LiveResources.tsx",
+    "change": "modified"
+  },
+  {
+    "file": "src/components/logistics/LiveShelters.tsx",
+    "change": "modified"
+  },
+  {
+    "file": "src/components/map/LiveDatabaseMap.tsx",
+    "change": "modified"
+  },
+  {
+    "file": "src/components/teammember/TeamMemberDashboard.test.tsx",
+    "change": "modified"
+  },
+  {
+    "file": "src/components/ui/EmergencyBanner.tsx",
+    "change": "modified"
+  },
+  {
+    "file": "src/components/ui/ErrorBoundary.tsx",
+    "change": "modified"
+  },
+  {
+    "file": "src/components/ui/Modal.tsx",
+    "change": "modified"
+  },
+  {
+    "file": "src/layout/AppShell.tsx",
+    "change": "modified"
+  },
+  {
+    "file": "src/layout/BackendWorkspaceHeader.tsx",
+    "change": "created"
+  },
+  {
+    "file": "src/layout/Header.tsx",
+    "change": "modified"
+  },
+  {
+    "file": "src/layout/RoleGuard.tsx",
+    "change": "modified"
+  },
+  {
+    "file": "src/lib/analyticsBackend.test.ts",
+    "change": "created"
+  },
+  {
+    "file": "src/lib/analyticsBackend.ts",
+    "change": "created"
+  },
+  {
+    "file": "src/pages/AnalyticsPage.tsx",
+    "change": "modified"
+  },
+  {
+    "file": "src/pages/DashboardPage.tsx",
+    "change": "modified"
+  },
+  {
+    "file": "src/pages/SettingsPage.tsx",
+    "change": "modified"
+  },
+  {
+    "file": "src/styles/polish.css",
+    "change": "created"
+  },
+  {
+    "file": "supabase/migrations/202611120002_operational_analytics.sql",
+    "change": "created"
+  },
+  {
+    "file": "supabase/tests/package.json",
+    "change": "modified"
+  },
+  {
+    "file": "supabase/tests/session28.mjs",
+    "change": "modified"
+  },
+  {
+    "file": "supabase/tests/session29.mjs",
+    "change": "created"
+  },
+  {
+    "file": "SESSION29-REPORT.md",
+    "change": "created"
+  }
+]

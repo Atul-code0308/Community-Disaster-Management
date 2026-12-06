@@ -1,0 +1,42 @@
+[
+  {
+    "file": "package.json",
+    "change": "modified"
+  },
+  {
+    "file": "README.md",
+    "change": "modified"
+  },
+  {
+    "file": "SESSION30-REPORT.md",
+    "change": "created"
+  },
+  {
+    "file": "docs/SESSION30-DEPLOYMENT.md",
+    "change": "created"
+  },
+  {
+    "file": "scripts/session30-security.mjs",
+    "change": "created"
+  },
+  {
+    "file": "src/components/ui/ConnectivityBanner.test.tsx",
+    "change": "created"
+  },
+  {
+    "file": "src/components/ui/ConnectivityBanner.tsx",
+    "change": "created"
+  },
+  {
+    "file": "src/components/ui/index.ts",
+    "change": "modified"
+  },
+  {
+    "file": "src/layout/AppShell.tsx",
+    "change": "modified"
+  },
+  {
+    "file": "src/styles/polish.css",
+    "change": "modified"
+  }
+]

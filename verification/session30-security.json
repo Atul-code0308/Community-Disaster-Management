@@ -1,0 +1,1567 @@
+
+> community-disaster-alert-response-matrix@0.1.0 security:check
+> node scripts/session30-security.mjs
+
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "protected operational routing",
+      "detail": "RoleGuard and AuthContext both enforce server-derived membership state."
+    },
+    {
+      "name": "anonymous help boundaries",
+      "detail": "Public help uses opaque tracking material, idempotency and rate-limit responses."
+    },
+    {
+      "name": "required phone validation",
+      "detail": "Public help function validates phone input server-side."
+    },
+    {
+      "name": "registration rate limiting",
+      "detail": "Registration Edge Function includes abuse controls."
+    },
+    {
+      "name": "migration ordering",
+      "detail": "17 ordered SQL migrations found."
+    },
+    {
+      "name": "RLS and role hardening present",
+      "detail": "Schema includes RLS and trusted provisioning workflows."
+    },
+    {
+      "name": "private storage rules present",
+      "detail": "Storage object policies are represented in migrations."
+    },
+    {
+      "name": "service-role key excluded from browser configuration",
+      "detail": "Vite example and browser config do not contain service-role credentials."
+    },
+    {
+      "name": "public environment names documented",
+      "detail": "Public URL and publishable key are the only required browser secrets."
+    },
+    {
+      "name": "security runbook acknowledges staging verification",
+      "detail": "Security document separates local verification from hosted checks."
+    },
+    {
+      "name": "secret scan src\\App.roleRouting.test.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\App.test.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\App.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\main.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\vite-env.d.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\test\\setup.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\styles\\alerts.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\styles\\analytics.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\styles\\assignments.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\styles\\auth.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\styles\\base.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\styles\\components.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\styles\\dashboard.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\styles\\emergency.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\styles\\help.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\styles\\layout.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\styles\\live-response.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\styles\\logistics.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\styles\\map.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\styles\\matrix.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\styles\\messages.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\styles\\polish.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\styles\\resources.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\styles\\shelters.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\styles\\teammember.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\styles\\tokens.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\styles\\volunteers.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\store\\CommsStore.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\store\\CoordinatorStore.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\store\\ResponseStore.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\store\\VolunteerStore.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\pages\\AccountPage.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\pages\\AlertsPage.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\pages\\AnalyticsPage.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\pages\\ApplicationStatusPage.test.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\pages\\ApplicationStatusPage.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\pages\\DashboardPage.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\pages\\DesignSystemPage.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\pages\\LiveMapPage.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\pages\\LoginPage.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\pages\\MessagesPage.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\pages\\NotFoundPage.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\pages\\NotificationsPage.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\pages\\RegistrationPage.test.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\pages\\RegistrationPage.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\pages\\ReportIncidentPage.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\pages\\RequestHelpPage.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\pages\\ResourcesPage.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\pages\\ResponseMatrixPage.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\pages\\RoleDashboardPage.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\pages\\SettingsPage.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\pages\\SheltersPage.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\pages\\VolunteersPage.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\accountProfile.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\alertBackend.test.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\alertBackend.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\alertRealtime.test.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\alertRealtime.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\alerts.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\analyticsBackend.test.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\analyticsBackend.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\analyticsCore.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\assignmentsBackend.test.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\assignmentsBackend.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\assignTargets.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\cn.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\commsCore.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\commsPlaces.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\coordinator.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\dashboard.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\dataSource.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\files.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\help.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\incidentBackend.test.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\incidentBackend.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\incidents.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\locationServices.test.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\locationServices.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\logisticsBackend.test.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\logisticsBackend.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\mapBackend.test.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\mapBackend.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\mapFilters.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\matrixBuild.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\matrixCore.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\messagingBackend.test.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\messagingBackend.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\operationalUpdates.test.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\operationalUpdates.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\publicHelp.test.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\publicHelp.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\publicHelpSecurityContract.test.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\registration.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\resourceCore.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\roles.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\shelterCore.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\status.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\supabaseAuth.test.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\supabaseAuth.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\teamMember.test.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\teamMember.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\time.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\lib\\volunteerCore.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\layout\\AppShell.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\layout\\AuthContext.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\layout\\BackendWorkspaceHeader.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\layout\\Brand.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\layout\\CommunityContext.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\layout\\CommunitySelector.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\layout\\EmergencyModeContext.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\layout\\Header.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\layout\\MobileNav.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\layout\\navigation.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\layout\\NavList.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\layout\\NotificationContext.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\layout\\NotificationMenu.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\layout\\PageContainer.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\layout\\RoleContext.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\layout\\RoleGuard.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\layout\\SearchBox.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\layout\\Sidebar.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\layout\\UserMenu.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\hooks\\useCoordinator.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\hooks\\useDashboard.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\hooks\\useGlobalSearch.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\hooks\\useMatrix.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\hooks\\useMediaQuery.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\hooks\\useNotifications.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\hooks\\useNotifyPrefs.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\hooks\\useNow.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\hooks\\usePerson.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\hooks\\useShelters.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\hooks\\useTeamMember.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\hooks\\useTheme.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\data\\alertData.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\data\\alertTypes.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\data\\analyticsData.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\data\\analyticsTypes.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\data\\commsData.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\data\\commsTypes.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\data\\coordinatorData.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\data\\coordinatorTypes.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\data\\dashboardData.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\data\\dashboardTypes.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\data\\helpData.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\data\\helpTypes.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\data\\mapData.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\data\\mapTypes.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\data\\matrixTypes.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\data\\resourceData.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\data\\resourceTypes.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\data\\shelterData.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\data\\volunteerData.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\data\\volunteerTypes.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\volunteers\\AssignDialog.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\volunteers\\badges.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\volunteers\\ContactDialog.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\volunteers\\TeamCard.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\volunteers\\TeamDialog.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\volunteers\\VolunteerCard.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\volunteers\\VolunteerDetail.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\volunteers\\VolunteerSummary.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\ui\\Badge.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\ui\\Button.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\ui\\Card.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\ui\\ConnectivityBanner.test.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\ui\\ConnectivityBanner.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\ui\\Dropdown.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\ui\\EmergencyBanner.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\ui\\EmptyState.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\ui\\ErrorBoundary.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\ui\\Field.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\ui\\FileInput.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\ui\\index.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\ui\\Input.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\ui\\LoadingState.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\ui\\Modal.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\ui\\Segmented.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\ui\\Select.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\ui\\StatCard.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\ui\\StatusBadge.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\ui\\Tabs.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\ui\\Textarea.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\teammember\\AlertsPanel.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\teammember\\AttentionPanel.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\teammember\\DataSource.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\teammember\\Dialogs.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\teammember\\EscalationsPanel.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\teammember\\IncidentsPanel.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\teammember\\MemberHeader.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\teammember\\QuickNav.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\teammember\\RequestsPanel.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\teammember\\TeamChatPanel.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\teammember\\TeamMemberDashboard.test.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\teammember\\TeamMemberDashboard.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\teammember\\TeamPanel.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\shelters\\OccupancyBar.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\shelters\\ShelterCard.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\shelters\\ShelterDialog.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\shelters\\ShelterStatusBadge.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\shelters\\ShelterSummary.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\resources\\CategoryOverview.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\resources\\meta.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\resources\\ResourceCard.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\resources\\ResourceDialog.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\resources\\ResourceStatusBadge.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\resources\\ResourceSummary.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\resources\\UtilizationBar.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\matrix\\BoardSummary.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\matrix\\IncidentActions.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\matrix\\IncidentCard.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\matrix\\IncidentDetail.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\matrix\\LiveResponseMatrix.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\matrix\\meta.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\matrix\\ResponseBoard.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\map\\DetailPanel.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\map\\details.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\map\\featurePoint.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\map\\geo.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\map\\LeafletSurface.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\map\\LiveDatabaseMap.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\map\\liveMap.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\map\\LocationControls.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\map\\LocationPicker.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\map\\MapCanvas.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\map\\MapControls.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\map\\MapMarker.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\map\\mapMeta.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\map\\MapSearch.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\map\\MapToolbar.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\map\\useMapView.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\logistics\\LiveResources.test.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\logistics\\LiveResources.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\logistics\\LiveShelters.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\logistics\\useLogisticsQuery.test.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\logistics\\useLogisticsQuery.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\incidents\\IncidentConfirmation.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\incidents\\IncidentForm.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\incidents\\LiveIncidentForm.test.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\incidents\\LiveIncidentForm.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\incidents\\StageTracker.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\help\\badges.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\help\\HelpRequestDetail.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\help\\HelpTracker.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\help\\HelpWizard.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\help\\MyRequests.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\help\\PublicHelpExperience.test.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\help\\PublicHelpExperience.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\emergency\\EmergencyMap.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\emergency\\EmergencyOverview.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\emergency\\EmergencySections.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\emergency\\EmergencyStatusBar.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\emergency\\EmergencyToggle.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\dashboard\\ActiveAlertsPanel.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\dashboard\\ActivityTimeline.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\dashboard\\DashboardStats.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\dashboard\\DispatchDialog.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\dashboard\\HelpRequestsPanel.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\dashboard\\IncidentsPanel.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\dashboard\\LiveCommandCenter.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\dashboard\\MapPanel.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\dashboard\\meta.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\dashboard\\PanelState.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\dashboard\\QuickActions.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\dashboard\\RequestDialog.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\dashboard\\ResourcesPanel.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\dashboard\\ResponseOverview.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\dashboard\\ResponseStatsPanel.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\dashboard\\SheltersPanel.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\dashboard\\StatusHeader.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\dashboard\\TeamsPanel.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\dashboard\\UnassignedRequestsPanel.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\dashboard\\VerificationDialog.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\dashboard\\VerificationPanel.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\dashboard\\ViewAll.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\dashboard\\VolunteersPanel.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\comms\\BroadcastDialog.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\comms\\Composer.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\comms\\ConversationList.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\comms\\liveMessages.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\comms\\LiveMessages.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\comms\\LocationDialog.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\comms\\MessageBubble.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\comms\\NewChatDialog.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\comms\\parts.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\comms\\PriorityPicker.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\comms\\Thread.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\assignments\\AssignmentWorkspace.test.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\assignments\\AssignmentWorkspace.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\analytics\\AnalyticsFilterBar.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\analytics\\AnalyticsPanels.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\analytics\\KpiGrid.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\analytics\\liveAnalytics.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\analytics\\LiveAnalytics.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\analytics\\charts\\ChartCard.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\analytics\\charts\\ChartLegend.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\analytics\\charts\\ChartTooltip.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\analytics\\charts\\chartUtils.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\analytics\\charts\\Donut.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\analytics\\charts\\HBars.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\analytics\\charts\\HotspotMap.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\analytics\\charts\\LineChart.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\analytics\\charts\\Patterns.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\analytics\\charts\\StackedColumns.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\analytics\\charts\\useElementWidth.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\alerts\\AlertCard.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\alerts\\AlertFilters.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\alerts\\AlertPreview.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\alerts\\badges.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\alerts\\CreateAlertModal.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\alerts\\liveAlerts.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\alerts\\LiveAlerts.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\alerts\\options.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan src\\components\\account\\EmergencyContactPanel.tsx",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan supabase\\functions\\register-application\\index.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan supabase\\functions\\public-help\\index.ts",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan supabase\\migrations\\202611060001_security_roles_rls.sql",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan supabase\\migrations\\202611060002_account_status.sql",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan supabase\\migrations\\202611060003_account_role_types.sql",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan supabase\\migrations\\202611060004_role_registration.sql",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan supabase\\migrations\\202611060005_account_profile.sql",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan supabase\\migrations\\202611060006_public_help_tracking.sql",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan supabase\\migrations\\202611100001_incident_response.sql",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan supabase\\migrations\\202611100002_response_queries.sql",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan supabase\\migrations\\202611100003_responder_assignments.sql",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan supabase\\migrations\\202611100004_assignment_queries_and_matrix.sql",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan supabase\\migrations\\202611100005_inventory_shelter_operations.sql",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan supabase\\migrations\\202611100006_inventory_shelter_queries.sql",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan supabase\\migrations\\202611110001_alerts_notifications.sql",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan supabase\\migrations\\202611110002_operational_notifications.sql",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan supabase\\migrations\\202611110003_map_location_services.sql",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan supabase\\migrations\\202611120001_conversations_realtime.sql",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan supabase\\migrations\\202611120002_operational_analytics.sql",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\index.html",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\AlertsPage-D92N0Ch1.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\ambulance-heQi3qqM.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\AnalyticsPage-zt_wpo6H.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\ApplicationStatusPage-Bsi8tFFY.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\AuthContext-CzUGe5QY.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\bell-ring-l05NGn6m.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\commsTypes-Cr8TRiPg.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\CommunityContext-EmyxqZ0B.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\DesignSystemPage-BM3uuX1n.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\EmergencyContactPanel-CWo3nkkg.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\heart-pulse-CkHfWCf4.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\incidentBackend-B6BnExyi.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\index-DvygJ1Ea.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\index-S6pKQDcV.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\jsx-runtime-D3jfb0Ew.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\layers-DWZLUdyX.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\LeafletSurface-BqvJpaWf.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\LeafletSurface-Gpzzg-5g.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\liveAlerts-Ckpp7RuX.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\liveAlerts-D5inddR6.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\LiveMapPage-9W_g18Nc.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\LocationControls-CNTHt98j.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\locationServices-Dg0zCd-k.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\matrixCore-Cz4KiH-5.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\MessagesPage-CD9lIBiq.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\MessagesPage-D7zbIap5.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\meta-CfuiFGTT.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\meta-Cxti90sp.css",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\NotFoundPage-BOO3jKwa.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\NotificationsPage-BctNMLYY.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\PageContainer-D5L4E5Pe.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\ReportIncidentPage-ZHNebYxo.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\resourceData-DCO_xiOl.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\ResourcesPage-BHdLPzCC.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\ResponseMatrixPage-Dcq9w81u.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\search-x-BsaYOFcL.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\SettingsPage-BJlTJ-mg.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\SheltersPage-BzzrmFFH.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\shield-check-CxenvDwV.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\useLogisticsQuery-BAO4dX12.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\useMediaQuery-EooTDDhF.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\users-1Wv2WmB4.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\useShelters-DIfe6t2c.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "secret scan dist\\assets\\VolunteersPage-CVl6CAty.js",
+      "detail": "No service-role credential literal found."
+    },
+    {
+      "name": "environment files ignored",
+      "detail": "No tracked environment files detected."
+    }
+  ],
+  "failures": [],
+  "migration_count": 17
+}

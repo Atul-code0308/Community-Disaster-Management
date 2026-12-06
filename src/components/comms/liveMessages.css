@@ -1,0 +1,12 @@
+.live-messages .ci {min-height:44px;overflow-wrap:anywhere}
+.live-messages .ci__title {white-space:normal}
+.live-messages .th>p,.live-members,.live-message-actions,.live-message-compose {padding:var(--sp-3)}
+.live-message-actions {display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.live-message-compose {display:flex;flex-direction:column;gap:var(--sp-2);border-top:1px solid var(--border)}
+.live-members {max-height:200px;overflow:auto;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.live-members li {padding:var(--sp-2);display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-2)}
+.live-member-choice {display:flex;align-items:center;gap:var(--sp-2);min-height:44px}
+.live-messages .msg small {overflow-wrap:anywhere}
+.live-messages .btn {min-height:44px}
+@media(min-width:900px){.live-messages .cc__panes{height:820px;max-height:90dvh}}
+@media(max-width:899px){.live-messages .cl{max-height:75dvh}.live-messages .th__head{padding:var(--sp-2)}.live-messages .th__log{min-height:180px}.live-message-actions .btn{flex:1 1 140px}}

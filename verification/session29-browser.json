@@ -1,0 +1,89 @@
+{
+  "services": "Mocked API, SQL-derived QA analytics fixture; real React layout and navigation",
+  "results": [
+    {
+      "role": "coordinator",
+      "width": 390,
+      "routes": 16,
+      "analyticsAndCommand": true,
+      "drawerKeyboard": true,
+      "errors": []
+    },
+    {
+      "role": "rescue_team",
+      "width": 390,
+      "currentAssignmentFirst": true,
+      "analyticsDenied": true,
+      "errors": []
+    },
+    {
+      "role": "volunteer",
+      "width": 390,
+      "currentAssignmentFirst": true,
+      "analyticsDenied": true,
+      "errors": []
+    },
+    {
+      "role": "public",
+      "width": 390,
+      "routes": 3,
+      "errors": []
+    },
+    {
+      "role": "coordinator",
+      "width": 768,
+      "routes": 16,
+      "analyticsAndCommand": true,
+      "drawerKeyboard": true,
+      "errors": []
+    },
+    {
+      "role": "rescue_team",
+      "width": 768,
+      "currentAssignmentFirst": true,
+      "analyticsDenied": true,
+      "errors": []
+    },
+    {
+      "role": "volunteer",
+      "width": 768,
+      "currentAssignmentFirst": true,
+      "analyticsDenied": true,
+      "errors": []
+    },
+    {
+      "role": "public",
+      "width": 768,
+      "routes": 3,
+      "errors": []
+    },
+    {
+      "role": "coordinator",
+      "width": 1440,
+      "routes": 16,
+      "analyticsAndCommand": true,
+      "drawerKeyboard": false,
+      "errors": []
+    },
+    {
+      "role": "rescue_team",
+      "width": 1440,
+      "currentAssignmentFirst": true,
+      "analyticsDenied": true,
+      "errors": []
+    },
+    {
+      "role": "volunteer",
+      "width": 1440,
+      "currentAssignmentFirst": true,
+      "analyticsDenied": true,
+      "errors": []
+    },
+    {
+      "role": "public",
+      "width": 1440,
+      "routes": 3,
+      "errors": []
+    }
+  ]
+}

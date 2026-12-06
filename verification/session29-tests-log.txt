@@ -1,0 +1,149 @@
+
+> community-disaster-alert-response-matrix@0.1.0 test
+> vitest run --maxWorkers=1 --testTimeout=15000 --reporter=verbose --reporter=json --outputFile=verification/session29-tests.json
+
+
+ RUN  v5.0.5 C:/Users/Pramod Maheshwari/Documents/Codex/2026-11-02/project-handover-community-disaster-alert-response/work/session29/cdarm
+
+ ✓ src/components/teammember/TeamMemberDashboard.test.tsx > Team Member Dashboard: what is shown > shows the member, team, region, demo labelling and only their assignments 1411ms
+ ✓ src/components/teammember/TeamMemberDashboard.test.tsx > Team Member Dashboard: what is shown > has no coordinator controls anywhere on the page 466ms
+ ✓ src/components/teammember/TeamMemberDashboard.test.tsx > Team Member Dashboard: what is shown > does not show demo assignments when the authenticated user has no team mapping 123ms
+ ✓ src/components/teammember/TeamMemberDashboard.test.tsx > Team Member Dashboard: navigation > menu only offers pages a team member may use, and restricted URLs are blocked 577ms
+ ✓ src/components/teammember/TeamMemberDashboard.test.tsx > Team Member Dashboard: navigation > opens an assigned incident from its link, updates the URL, and closes back to the dashboard 676ms
+ ✓ src/components/teammember/TeamMemberDashboard.test.tsx > Team Member Dashboard: navigation > opens every kind of item from a deep link, and refuses items that are not assigned 1037ms
+ ✓ src/components/teammember/TeamMemberDashboard.test.tsx > Team Member Dashboard: navigation > jump buttons move to the panels, and tasks open the right dialog 558ms
+ ✓ src/components/teammember/TeamMemberDashboard.test.tsx > Team Member Dashboard: allowed actions > posts a progress update and moves the incident one step, then shows it in activity 1856ms
+ ✓ src/components/teammember/TeamMemberDashboard.test.tsx > Team Member Dashboard: allowed actions > rejects an update that is too short 458ms
+ ✓ src/components/teammember/TeamMemberDashboard.test.tsx > Team Member Dashboard: allowed actions > moves an assigned help request on the way, then to assistance provided 629ms
+ ✓ src/components/teammember/TeamMemberDashboard.test.tsx > Team Member Dashboard: allowed actions > escalates to the coordinator with validation, and the coordinator sees it 1998ms
+ ✓ src/components/teammember/TeamMemberDashboard.test.tsx > Team Member Dashboard: allowed actions > chats with the team only, without the emergency priority 1001ms
+ ✓ src/components/teammember/TeamMemberDashboard.test.tsx > backend role gate > coordinators keep the coordinator dashboard and all pages 458ms
+ ✓ src/components/teammember/TeamMemberDashboard.test.tsx > backend role gate > does not offer a public role switch in the account menu 339ms
+ ✓ src/pages/RegistrationPage.test.tsx > role-specific registration > collects and submits the coordinator_team application path 2527ms
+ ✓ src/pages/RegistrationPage.test.tsx > role-specific registration > collects and submits the rescue_team application path 2387ms
+ ✓ src/pages/RegistrationPage.test.tsx > role-specific registration > collects and submits the volunteer application path 2389ms
+ ✓ src/pages/RegistrationPage.test.tsx > role-specific registration > collects and submits the shelter_manager application path 1660ms
+ ✓ src/pages/RegistrationPage.test.tsx > role-specific registration > collects and submits the resource_provider application path 1819ms
+ ✓ src/pages/RegistrationPage.test.tsx > role-specific registration > collects and submits the team_member application path 1918ms
+ ✓ src/pages/RegistrationPage.test.tsx > role-specific registration > keeps coordinator registration off the public role list 25ms
+ ✓ src/components/help/PublicHelpExperience.test.tsx > public request help experience > submits without a login, keeps phone required and hides precise location in confirmation 2427ms
+ ✓ src/components/help/PublicHelpExperience.test.tsx > public request help experience > tracks only when both the reference and private secret are supplied 1389ms
+ ✓ src/App.roleRouting.test.tsx > trusted role dashboard routes > routes coordinator to its approved dashboard from the root 402ms
+ ✓ src/App.roleRouting.test.tsx > trusted role dashboard routes > routes coordinator_team to its approved dashboard from the root 108ms
+ ✓ src/App.roleRouting.test.tsx > trusted role dashboard routes > routes rescue_team to its approved dashboard from the root 85ms
+ ✓ src/App.roleRouting.test.tsx > trusted role dashboard routes > routes volunteer to its approved dashboard from the root 85ms
+ ✓ src/App.roleRouting.test.tsx > trusted role dashboard routes > routes shelter_manager to its approved dashboard from the root 97ms
+ ✓ src/App.roleRouting.test.tsx > trusted role dashboard routes > routes resource_provider to its approved dashboard from the root 74ms
+ ✓ src/App.roleRouting.test.tsx > trusted role dashboard routes > routes team_member to its approved dashboard from the root 83ms
+ ✓ src/App.roleRouting.test.tsx > trusted role dashboard routes > loads and saves the self-only account profile and shows applicable emergency-contact fields 656ms
+ ✓ src/App.roleRouting.test.tsx > trusted role dashboard routes > blocks a different role dashboard when its URL is entered manually 81ms
+ ✓ src/App.roleRouting.test.tsx > trusted role dashboard routes > redirects unauthenticated direct dashboard visits to login 49ms
+ ✓ src/App.roleRouting.test.tsx > trusted role dashboard routes > shows emergency-contact panels only on the specified roles and resident interface 152ms
+ ✓ src/App.roleRouting.test.tsx > trusted role dashboard routes > sends pending users to their private application status 327ms
+ ✓ src/App.roleRouting.test.tsx > trusted role dashboard routes > shows rejected applicants their status instead of a dashboard 67ms
+ ✓ src/App.roleRouting.test.tsx > trusted role dashboard routes > blocks suspended and unknown roles from operational pages 41ms
+ ✓ src/App.roleRouting.test.tsx > trusted role dashboard routes > returns to login after logout 206ms
+ ✓ src/App.roleRouting.test.tsx > trusted role dashboard routes > refreshes an expired saved session and routes using the backend role 125ms
+ ✓ src/App.test.tsx > login-first routes > sends the website root to login before showing the operational dashboard 298ms
+ ✓ src/App.test.tsx > login-first routes > keeps emergency help available without rendering a login or request-history view 109ms
+ ✓ src/App.test.tsx > login-first routes > does not grant dashboard access when Auth accepts credentials but no approved membership exists 784ms
+ ✓ src/components/logistics/LiveResources.test.tsx > shows real empty inventory and validates a new resource 784ms
+ ✓ src/components/logistics/LiveResources.test.tsx > prevents duplicate saves and shows success only after the backend resolves 224ms
+ ✓ src/components/assignments/AssignmentWorkspace.test.tsx > shows a complete assignment card and disables controls during acceptance 306ms
+ ✓ src/components/assignments/AssignmentWorkspace.test.tsx > shows conflict errors without claiming success 49ms
+ ✓ src/components/assignments/AssignmentWorkspace.test.tsx > shows terminal history without accept or progress controls 19ms
+ ✓ src/components/assignments/AssignmentWorkspace.test.tsx > requires a reason and confirmation before a terminal update 81ms
+ ✓ src/pages/ApplicationStatusPage.test.tsx > private application status > shows the submitted state and next step 130ms
+ ✓ src/pages/ApplicationStatusPage.test.tsx > private application status > shows the under_review state and next step 32ms
+ ✓ src/pages/ApplicationStatusPage.test.tsx > private application status > shows the approved state and next step 31ms
+ ✓ src/pages/ApplicationStatusPage.test.tsx > private application status > shows the more_information_required state and next step 41ms
+ ✓ src/pages/ApplicationStatusPage.test.tsx > private application status > shows the rejected state and next step 27ms
+ ✓ src/components/incidents/LiveIncidentForm.test.tsx > shows validation and does not send incomplete reports 340ms
+ ✓ src/components/incidents/LiveIncidentForm.test.tsx > blocks duplicate submissions and reports success only after persistence resolves 185ms
+ ✓ src/lib/operationalUpdates.test.tsx > shares operational invalidations and supports cleanup without record payloads 213ms
+ ✓ src/components/logistics/useLogisticsQuery.test.tsx > refreshes authorized mounted queries on a shared signal and aborts on cleanup 362ms
+ ✓ src/lib/locationServices.test.ts > location provider and coordinate contract > validates coordinate boundaries and zero coordinates 5ms
+ ✓ src/lib/locationServices.test.ts > location provider and coordinate contract > calculates spherical distances and wraps dateline viewports 3ms
+ ✓ src/lib/locationServices.test.ts > location provider and coordinate contract > requires HTTPS templates and explicit custom attribution, and supports disabled tiles 2ms
+ ✓ src/lib/locationServices.test.ts > location provider and coordinate contract > never requests geocoding without configuration or for invalid queries 5ms
+ ✓ src/lib/locationServices.test.ts > location provider and coordinate contract > encodes user text, caches results, rate limits and validates provider coordinates 9ms
+ ✓ src/lib/locationServices.test.ts > location provider and coordinate contract > handles reverse lookup and provider 429 without retry storms 4ms
+ ✓ src/lib/locationServices.test.ts > location provider and coordinate contract > requests browser geolocation only on invocation and rejects denial without a fake point 1ms
+ ✓ src/lib/locationServices.test.ts > location provider and coordinate contract > returns actual browser coordinates and rejects unavailable/late requests 6ms
+ ✓ src/lib/supabaseAuth.test.ts > Supabase authentication REST adapter > signs in with valid credentials and persists the session 28ms
+ ✓ src/lib/supabaseAuth.test.ts > Supabase authentication REST adapter > returns invalid credential errors without storing a session 4ms
+ ✓ src/lib/supabaseAuth.test.ts > Supabase authentication REST adapter > restores the persisted session on a later load 2ms
+ ✓ src/lib/supabaseAuth.test.ts > Supabase authentication REST adapter > clears the local session on logout 2ms
+ ✓ src/lib/supabaseAuth.test.ts > Supabase authentication REST adapter > sends a password reset to the configured callback 6ms
+ ✓ src/lib/supabaseAuth.test.ts > Supabase authentication REST adapter > fails closed when Supabase configuration is missing 3ms
+ ✓ src/lib/alertBackend.test.ts > alerts and notification service > validates content, paired coordinates, status and expiration 4ms
+ ✓ src/lib/alertBackend.test.ts > alerts and notification service > rejects invalid data before any request 4ms
+ ✓ src/lib/alertBackend.test.ts > alerts and notification service > reports missing configuration 2ms
+ ✓ src/lib/alertBackend.test.ts > alerts and notification service > passes revision and authenticated ownership to scoped RPCs 7ms
+ ✓ src/lib/alertBackend.test.ts > alerts and notification service > sanitizes permission errors without exposing database details 2ms
+ ✓ src/lib/alertBackend.test.ts > alerts and notification service > rejects external and unrelated notification links 1ms
+ ✓ src/lib/incidentBackend.test.ts > live incident service > validates required fields, coordinates, quantities and date 6ms
+ ✓ src/lib/incidentBackend.test.ts > live incident service > refuses missing configuration and expired sessions without network 8ms
+ ✓ src/lib/incidentBackend.test.ts > live incident service > persists typed data through the existing JWT and stable submission ID 13ms
+ ✓ src/lib/incidentBackend.test.ts > live incident service > sanitizes 42501 errors 3ms
+ ✓ src/lib/incidentBackend.test.ts > live incident service > sanitizes 40001 errors 4ms
+ ✓ src/lib/incidentBackend.test.ts > live incident service > sanitizes 22023 errors 2ms
+ ✓ src/lib/incidentBackend.test.ts > live incident service > rejects unsupported attachments before uploading 2ms
+ ✓ src/lib/assignmentsBackend.test.ts > assignment service > permits only sequential field actions 5ms
+ ✓ src/lib/assignmentsBackend.test.ts > assignment service > requires a reason for completed 2ms
+ ✓ src/lib/assignmentsBackend.test.ts > assignment service > requires a reason for declined 1ms
+ ✓ src/lib/assignmentsBackend.test.ts > assignment service > requires a reason for cancelled 0ms
+ ✓ src/lib/assignmentsBackend.test.ts > assignment service > sends current version and JWT, never an actor supplied by the form 8ms
+ ✓ src/lib/assignmentsBackend.test.ts > assignment service > paginates scoped assignments and handles unavailable backend 5ms
+ ✓ src/lib/assignmentsBackend.test.ts > assignment service > normalizes skills and constrains the profile payload without changing identity or verification 3ms
+ ✓ src/lib/logisticsBackend.test.ts > inventory and shelter validation/services > validates inventory quantities, required fields and category 7ms
+ ✓ src/lib/logisticsBackend.test.ts > inventory and shelter validation/services > distinguishes expired, unavailable and low stock without guessing counts 1ms
+ ✓ src/lib/logisticsBackend.test.ts > inventory and shelter validation/services > rejects invalid cumulative fulfilment 3 2ms
+ ✓ src/lib/logisticsBackend.test.ts > inventory and shelter validation/services > rejects invalid cumulative fulfilment 11 0ms
+ ✓ src/lib/logisticsBackend.test.ts > inventory and shelter validation/services > rejects invalid cumulative fulfilment -1 0ms
+ ✓ src/lib/logisticsBackend.test.ts > inventory and shelter validation/services > rejects invalid cumulative fulfilment 4.5 0ms
+ ✓ src/lib/logisticsBackend.test.ts > inventory and shelter validation/services > requires capacity bounds, manager approval and coordinate pairs 1ms
+ ✓ src/lib/logisticsBackend.test.ts > inventory and shelter validation/services > sends safe stock and shelter RPC payloads with current versions and no user-controlled actor 8ms
+ ✓ src/lib/teamMember.test.ts > roles > team members have none of the coordinator controls 4ms
+ ✓ src/lib/teamMember.test.ts > roles > hides every coordinator-only page from the team member menu 2ms
+ ✓ src/lib/teamMember.test.ts > assignments > shows only incidents assigned to the member’s team 1ms
+ ✓ src/lib/teamMember.test.ts > assignments > lets the coordinator move the incident to another team and it disappears from the roster-based fallback 1ms
+ ✓ src/lib/teamMember.test.ts > assignments > shows only open requests the coordinator gave to this team 2ms
+ ✓ src/lib/teamMember.test.ts > assignments > keeps unassigned requests away from team members 1ms
+ ✓ src/lib/teamMember.test.ts > allowed changes > moves one field step at a time and never to resolved 0ms
+ ✓ src/lib/teamMember.test.ts > allowed changes > validates notes and escalations 1ms
+ ✓ src/lib/teamMember.test.ts > relevant alerts and tasks > shows alerts for the area, the incident hazard and critical ones, and says why 1ms
+ ✓ src/lib/teamMember.test.ts > relevant alerts and tasks > builds tasks: new assignment, missing resources, overdue update, assigned request; most urgent first 2ms
+ ✓ src/lib/teamMember.test.ts > relevant alerts and tasks > has no tasks for an idle member 0ms
+ ✓ src/lib/alertRealtime.test.ts > authorized Realtime lifecycle > uses JWT before subscribing, filters by owner/community and invalidates after reconnect 18ms
+ ✓ src/lib/alertRealtime.test.ts > authorized Realtime lifecycle > does not subscribe after unmount during authentication 1ms
+ ✓ src/lib/alertRealtime.test.ts > authorized Realtime lifecycle > handles refreshed tokens in a fresh isolated subscription 1ms
+ ✓ src/lib/alertRealtime.test.ts > authorized Realtime lifecycle > handles missing credentials without opening a connection 1ms
+ ✓ src/lib/alertRealtime.test.ts > authorized Realtime lifecycle > reports authorization setup failure 1ms
+ ✓ src/lib/messagingBackend.test.ts > rejects empty or excessive bodies without a request 6ms
+ ✓ src/lib/messagingBackend.test.ts > uses stable message IDs and never supplies sender identity 2ms
+ ✓ src/lib/messagingBackend.test.ts > validates direct member count and group size 1ms
+ ✓ src/lib/messagingBackend.test.ts > passes scoped creation and explicit membership/read mutations to authorized RPCs 1ms
+ ✓ src/lib/messagingBackend.test.ts > propagates access and persistence errors without success 1ms
+ ✓ src/lib/analyticsBackend.test.ts > accepts all-time and valid inclusive ranges 8ms
+ ✓ src/lib/analyticsBackend.test.ts > rejects partial, impossible, reversed, excessive and future ranges 5ms
+ ✓ src/lib/analyticsBackend.test.ts > formats ratios without dividing by zero 1ms
+ ✓ src/lib/mapBackend.test.ts > map persistence service > rejects invalid positions and radius before sending a request 6ms
+ ✓ src/lib/mapBackend.test.ts > map persistence service > sends the authenticated record/version and prevents public team sharing in the client 19ms
+ ✓ src/lib/publicHelp.test.ts > public emergency help validation and transport > accepts a valid request and rejects missing or malformed phone numbers 9ms
+ ✓ src/lib/publicHelp.test.ts > public emergency help validation and transport > validates people and coordinate pairs on the browser side 4ms
+ ✓ src/lib/publicHelp.test.ts > public emergency help validation and transport > creates a 256-bit url-safe tracking secret 6ms
+ ✓ src/lib/publicHelpSecurityContract.test.ts > public help backend security contract > keeps anonymous writes behind the Edge Function and keeps private tables behind RLS 10ms
+ ✓ src/lib/publicHelpSecurityContract.test.ts > public help backend security contract > requires phone validation, rate limits traffic and makes submission idempotent 1ms
+ ✓ src/lib/publicHelpSecurityContract.test.ts > public help backend security contract > hashes tracking secrets and returns only a safe tracking projection 1ms
+
+ Test Files  24 passed (24)
+      Tests  131 passed (131)
+   Start at  16:20:22
+   Duration  153.30s (environment 56%, tests 25%, setup 13%, import 4%, transform 2%)
+
+Environment  jsdom was created 24 times · 79.58s total, 56% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+JSON report written to C:/Users/Pramod Maheshwari/Documents/Codex/2026-11-02/project-handover-community-disaster-alert-response/work/session29/cdarm/verification/session29-tests.json

@@ -88,7 +88,7 @@ export default function RegistrationPage() {
     <div className="registration-success__icon"><CheckCircle2 size={30}/></div><h1>Application submitted</h1><p>{submitted.message}</p>
     <p className="registration-ref">Application reference · {submitted.id.slice(0,8).toUpperCase()}</p>
     <ol className="application-progress" aria-label="Application status"><li className="is-current"><span>1</span><strong>Submitted</strong></li><li><span>2</span><strong>Under review</strong></li><li><span>3</span><strong>Decision</strong></li></ol>
-    <p className="registration-next"><ShieldCheck size={18}/>Verify your email before signing in. A coordinator reviews applications; access begins only after approval.</p>
+    <p className="registration-next"><ShieldCheck size={18}/>Sign in to track your application status. A coordinator reviews applications; access begins only after approval.</p>
     <Link className="registration-primary" to="/login">Return to sign in</Link>
   </section></main>;
 
@@ -106,7 +106,7 @@ export default function RegistrationPage() {
         <label className="registration-label" htmlFor="reg-name">Full name / team leader name</label><input id="reg-name" className="registration-input" autoComplete="name" required value={name} onChange={e=>setName(e.target.value)}/>
         <label className="registration-label" htmlFor="reg-email">Email address</label><input id="reg-email" className="registration-input" type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)}/>
         <label className="registration-label" htmlFor="reg-phone">Contact phone</label><input id="reg-phone" className="registration-input" type="tel" autoComplete="tel" required value={phone} onChange={e=>setPhone(e.target.value)}/>
-        <label className="registration-label" htmlFor="reg-password">Password</label><input id="reg-password" className="registration-input" type="password" autoComplete="new-password" minLength={10} required value={password} onChange={e=>setPassword(e.target.value)}/><p className="registration-hint">Use at least 10 characters. Verify your email before signing in.</p>
+        <label className="registration-label" htmlFor="reg-password">Password</label><input id="reg-password" className="registration-input" type="password" autoComplete="new-password" minLength={10} required value={password} onChange={e=>setPassword(e.target.value)}/><p className="registration-hint">Use at least 10 characters. Sign in after submitting to track approval.</p>
       </div>}
       {step===2&&<div className="registration-fields">
         {role==='shelter_manager'?<><label className="registration-label" htmlFor="reg-shelter">Approved shelter</label><select id="reg-shelter" className="registration-input" required value={shelterId} onChange={e=>setShelterId(e.target.value)}><option value="">Choose an unassigned shelter</option>{options?.shelters.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select><p className="registration-hint">Only approved shelters without a manager are listed.</p></>

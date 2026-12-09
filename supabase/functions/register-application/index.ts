@@ -9,7 +9,6 @@ const json = (data: unknown, status = 200, origin = '') => new Response(JSON.str
     'access-control-allow-methods': 'POST, OPTIONS', 'vary': 'Origin' },
 });
 const safe = (value: FormDataEntryValue | null, max = 500) => typeof value === 'string' ? value.trim().slice(0, max) : '';
-const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c]!);
 
 Deno.serve(async (request) => {
   const site = Deno.env.get('APP_SITE_URL')?.replace(/\/$/, '');
@@ -24,10 +23,8 @@ Deno.serve(async (request) => {
   const supabaseUrl = Deno.env.get('SUPABASE_URL');
   const anonKey = Deno.env.get('SUPABASE_ANON_KEY');
   const adminKey = Deno.env.get('APP_SUPABASE_ADMIN_KEY');
-  const resendKey = Deno.env.get('RESEND_API_KEY');
-  const fromEmail = Deno.env.get('AUTH_EMAIL_FROM');
   const salt = Deno.env.get('REGISTRATION_RATE_LIMIT_SALT');
-  if (!supabaseUrl || !anonKey || !adminKey || !resendKey || !fromEmail || !salt) {
+  if (!supabaseUrl || !anonKey || !adminKey || !salt) {
     return json({ error: 'Registration requires administrator configuration.' }, 503, origin);
   }
   const admin = createClient(supabaseUrl, adminKey, { auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false } });
@@ -106,15 +103,14 @@ Deno.serve(async (request) => {
       if (!valid) return json({ error: 'A document file does not match its PDF/JPEG/PNG format.' }, 400, origin);
     }
 
-    const callback = `${site}/auth/callback`;
-    const { data: generated, error: createError } = await admin.auth.admin.generateLink({
-      type: 'signup', email, password,
-      options: { data: { display_name: contactName }, redirectTo: callback },
+    const { data: created, error: createError } = await admin.auth.admin.createUser({
+      email, password, email_confirm: true,
+      user_metadata: { display_name: contactName },
     });
-    if (createError || !generated.user) {
+    if (createError || !created.user) {
       return json({ code: 'duplicate_or_invalid_email', error: 'This email may already have an account. Sign in or reset the password, or check the address and try again.' }, 409, origin);
     }
-    const userId = generated.user.id;
+    const userId = created.user.id;
     let appId: string | null = null;
     const uploaded: string[] = [];
     try {
@@ -139,16 +135,7 @@ Deno.serve(async (request) => {
       const { error: historyError } = await admin.from('application_history').insert({ application_id: app.id, actor_id: userId, status: 'submitted', note: 'Application received.' });
       if (historyError) throw historyError;
 
-      const actionLink = generated.properties?.action_link;
-      if (!actionLink) throw new Error('Unable to create the email verification link.');
-      const emailResponse = await fetch('https://api.resend.com/emails', {
-        method: 'POST', headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from: fromEmail, to: [email], subject: 'Verify your Community Alert Matrix account',
-          html: `<p>Hello ${escapeHtml(contactName)},</p><p>Your ${escapeHtml(role.replaceAll('_',' '))} application was received and is marked <strong>Submitted</strong>.</p><p>Verify your email to sign in and track its status. Operational access begins only after approval.</p><p><a href="${escapeHtml(actionLink)}">Verify email address</a></p>`,
-          text: `Hello ${contactName}, your ${role} application was received. Verify your email to sign in and track its status. Operational access begins only after approval. ${actionLink}` }),
-      });
-      if (!emailResponse.ok) throw new Error('Application saved, but verification email delivery failed. Ask an administrator to resend it.');
-      return json({ application_id: app.id, status: 'submitted', message: 'Application submitted. Check your email to verify the account, then sign in to track review.' }, 201, origin);
+      return json({ application_id: app.id, status: 'submitted', message: 'Application submitted. Sign in to track review; operational access begins only after approval.' }, 201, origin);
     } catch (error) {
       if (uploaded.length) await admin.storage.from('verification-documents').remove(uploaded);
       if (appId) await admin.from('verification_applications').delete().eq('id', appId);

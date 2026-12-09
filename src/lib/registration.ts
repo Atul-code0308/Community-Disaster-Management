@@ -41,7 +41,7 @@ export async function getApplicationHistory(session: AuthSession, applicationId:
 }
 
 export const APPLICATION_STEPS: { status: ApplicationStatus; label: string; next: string }[] = [
-  { status: 'submitted', label: 'Submitted', next: 'We received your application. Verify your email, then sign in to follow its progress.' },
+  { status: 'submitted', label: 'Submitted', next: 'We received your application. Sign in to follow its progress while a coordinator reviews it.' },
   { status: 'under_review', label: 'Under review', next: 'An authorized coordinator is reviewing the information and documents.' },
   { status: 'approved', label: 'Approved', next: 'Your membership is active. Sign out and back in to refresh access.' },
   { status: 'more_information_required', label: 'More information required', next: 'Read the coordinator note and contact your organization to provide the requested details.' },

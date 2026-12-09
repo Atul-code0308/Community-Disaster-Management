@@ -34,9 +34,12 @@ function validImage(file: File, bytes: Uint8Array) {
 }
 
 Deno.serve(async (request) => {
-  const site = Deno.env.get('APP_SITE_URL')?.replace(/\/$/,'');
+  const allowedOrigins = (Deno.env.get('APP_SITE_URL') ?? '')
+    .split(',')
+    .map((entry) => { try { return new URL(entry.trim()).origin; } catch { return ''; } })
+    .filter(Boolean);
   const origin = request.headers.get('origin') ?? '';
-  if (!site || origin !== new URL(site).origin) return json({error:'Public help is not configured for this site.'},403,origin);
+  if (!allowedOrigins.length || !allowedOrigins.includes(origin)) return json({error:'Public help is not configured for this site.'},403,origin);
   if (request.method==='OPTIONS') return new Response('ok',{headers:{
     'access-control-allow-origin':origin,'access-control-allow-headers':'authorization, apikey, content-type, x-client-info',
     'access-control-allow-methods':'POST, OPTIONS','vary':'Origin',
@@ -160,7 +163,7 @@ Deno.serve(async (request) => {
       throw error;
     }
 
-    await sendCoordinatorNotifications(admin,resendKey,fromEmail,site,saved.id,reference,urgency);
+    await sendCoordinatorNotifications(admin,resendKey,fromEmail,origin,saved.id,reference,urgency);
     return json({reference:saved.public_reference,status:saved.public_status,submitted_at:saved.created_at,
       message:'Your request was submitted. Keep your reference and private tracking secret to check for updates.'},201,origin);
   }catch(error){

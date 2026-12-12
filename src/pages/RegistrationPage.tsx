@@ -15,6 +15,10 @@ const roles: { value: Exclude<RegistrationRole,'coordinator'>; label: string; de
 const responsibilityLabels = ['Review applications','Manage alerts','Assign teams','Coordinate resources','Manage shelters'];
 const responsibilityKeys = ['review_applications','manage_alerts','assign_teams','coordinate_resources','manage_shelters'];
 const availabilityValues = ['Weekdays','Evenings','Weekends','On call','Any time'];
+const allowedDocumentTypes = new Set(['application/pdf','image/jpeg','image/png']);
+const maxDocumentBytes = 10 * 1024 * 1024;
+const maxDocumentCount = 5;
+const digitsOnly = (value: string) => value.replace(/\D/g, '');
 
 export default function RegistrationPage() {
   const [options,setOptions]=useState<RegistrationOptions|null>(null);
@@ -46,16 +50,31 @@ export default function RegistrationPage() {
       ?scopes.find(s=>s.organization_id===selectedShelter.organization_id&&s.community_id===selectedShelter.community_id)
       :selectedScope;
   const scopeValid=role==='shelter_manager'?!!selectedShelter:role==='team_member'?!!selectedTeam:!!selectedScope;
+  const documentsValid=role!=='rescue_team'||(documents.length>0&&documents.length<=maxDocumentCount&&documents.every(file=>file.size>0&&file.size<=maxDocumentBytes&&allowedDocumentTypes.has(file.type)));
   const detailsValid=role==='volunteer'?!!skills.trim()&&!!availability&&!!serviceArea.trim()
-    :role==='rescue_team'?!!teamName.trim()&&!!capabilities.trim()&&!!operatingArea.trim()&&documents.length>0
+    :role==='rescue_team'?!!teamName.trim()&&!!capabilities.trim()&&!!operatingArea.trim()&&documentsValid
       :role==='coordinator_team'?responsibilities.length>0&&!!responsibilityText.trim()
         :role==='resource_provider'?!!resourceTypes.trim():role==='team_member'?!!notes.trim():true;
 
   const toggleResponsibility=(key:string)=>setResponsibilities(v=>v.includes(key)?v.filter(x=>x!==key):[...v,key]);
+  function handleDocumentChange(fileList: FileList | null) {
+    const selected = Array.from(fileList ?? []);
+    if (selected.length > maxDocumentCount || selected.some(file => file.size <= 0 || file.size > maxDocumentBytes || !allowedDocumentTypes.has(file.type))) {
+      setDocuments([]);
+      setError('Upload between 1 and 5 non-empty PDF, JPEG, or PNG verification files (each 10 MB or smaller).');
+      return;
+    }
+    setError('');
+    setDocuments(selected);
+  }
   function next() {
     setError('');
-    if(step===1&&(!email.includes('@')||password.length<10||!name.trim()||!phone.trim())){
-      setError('Enter a valid email, a password of at least 10 characters, your name and a contact number.');return;
+    const phoneDigits=digitsOnly(phone);
+    if(step===1&&(!/^\S+@\S+\.\S+$/.test(email.trim())||password.length<10||!name.trim()||phoneDigits.length<7||phoneDigits.length>15)){
+      setError('Enter a valid email, a password of at least 10 characters, your name and a 7-15 digit contact number.');return;
+    }
+    if(step===2&&!documentsValid){
+      setError('Upload between 1 and 5 PDF, JPEG, or PNG verification files (each 10 MB or smaller).');return;
     }
     if(step===2&&(!scopeValid||!detailsValid)){setError('Complete the required organization, role and document details.');return;}
     setStep(v=>Math.min(v+1,3));
@@ -109,11 +128,11 @@ export default function RegistrationPage() {
         <label className="registration-label" htmlFor="reg-password">Password</label><input id="reg-password" className="registration-input" type="password" autoComplete="new-password" minLength={10} required value={password} onChange={e=>setPassword(e.target.value)}/><p className="registration-hint">Use at least 10 characters. Sign in after submitting to track approval.</p>
       </div>}
       {step===2&&<div className="registration-fields">
-        {role==='shelter_manager'?<><label className="registration-label" htmlFor="reg-shelter">Approved shelter</label><select id="reg-shelter" className="registration-input" required value={shelterId} onChange={e=>setShelterId(e.target.value)}><option value="">Choose an unassigned shelter</option>{options?.shelters.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select><p className="registration-hint">Only approved shelters without a manager are listed.</p></>
-          :role==='team_member'?<><label className="registration-label" htmlFor="reg-team">Response team</label><select id="reg-team" className="registration-input" required value={teamId} onChange={e=>setTeamId(e.target.value)}><option value="">Choose a team accepting members</option>{options?.teams.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select><label className="registration-label" htmlFor="reg-team-notes">Experience and responsibilities</label><textarea id="reg-team-notes" className="registration-input registration-textarea" required value={notes} onChange={e=>setNotes(e.target.value)}/></>
-            :<><label className="registration-label" htmlFor="reg-scope">Approved organization and community</label><select id="reg-scope" className="registration-input" required value={scopeKey} onChange={e=>setScopeKey(e.target.value)}><option value="">Choose an open organization/community</option>{scopes.map(s=><option key={s.organization_id+':'+s.community_id} value={s.organization_id+':'+s.community_id}>{s.organization_name} · {s.community_name}</option>)}</select></>}
+        {role==='shelter_manager'?<><label className="registration-label" htmlFor="reg-shelter">Approved shelter</label><select id="reg-shelter" className="registration-input" required value={shelterId} onChange={e=>setShelterId(e.target.value)}><option value="">Choose an unassigned shelter</option>{options?.shelters.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select><p className="registration-hint">Only approved shelters without a manager are listed.</p>{options&&options.shelters.length===0&&<div className="auth-message auth-message--warning" role="status">No unassigned shelters are currently accepting manager applications. Existing approved shelters already have an assigned manager.</div>}</>
+          :role==='team_member'?<><label className="registration-label" htmlFor="reg-team">Response team</label><select id="reg-team" className="registration-input" required value={teamId} onChange={e=>setTeamId(e.target.value)}><option value="">Choose a team accepting members</option>{options?.teams.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select>{options&&options.teams.length===0&&<div className="auth-message auth-message--warning" role="status">No response teams are currently accepting new members.</div>}<label className="registration-label" htmlFor="reg-team-notes">Experience and responsibilities</label><textarea id="reg-team-notes" className="registration-input registration-textarea" required value={notes} onChange={e=>setNotes(e.target.value)}/></>
+            :<><label className="registration-label" htmlFor="reg-scope">Approved organization and community</label><select id="reg-scope" className="registration-input" required value={scopeKey} onChange={e=>setScopeKey(e.target.value)}><option value="">Choose an open organization/community</option>{scopes.map(s=><option key={s.organization_id+':'+s.community_id} value={s.organization_id+':'+s.community_id}>{s.organization_name} · {s.community_name}</option>)}</select>{options&&scopes.length===0&&<div className="auth-message auth-message--warning" role="status">No approved organizations or communities are currently open for applications.</div>}</>}
         {role==='volunteer'&&<><label className="registration-label" htmlFor="reg-skills">Skills</label><input id="reg-skills" className="registration-input" placeholder="First aid, translation, logistics" required value={skills} onChange={e=>setSkills(e.target.value)}/><label className="registration-label" htmlFor="reg-availability">Availability</label><select id="reg-availability" className="registration-input" required value={availability} onChange={e=>setAvailability(e.target.value)}><option value="">Select availability</option>{availabilityValues.map(v=><option key={v}>{v}</option>)}</select><label className="registration-label" htmlFor="reg-service-area">Service area</label><input id="reg-service-area" className="registration-input" required value={serviceArea} onChange={e=>setServiceArea(e.target.value)}/></>}
-        {role==='rescue_team'&&<><label className="registration-label" htmlFor="reg-team-name">Rescue team name</label><input id="reg-team-name" className="registration-input" required value={teamName} onChange={e=>setTeamName(e.target.value)}/><label className="registration-label" htmlFor="reg-capabilities">Capabilities</label><input id="reg-capabilities" className="registration-input" placeholder="Swiftwater, urban search, medical" required value={capabilities} onChange={e=>setCapabilities(e.target.value)}/><label className="registration-label" htmlFor="reg-operating-area">Operating area</label><input id="reg-operating-area" className="registration-input" required value={operatingArea} onChange={e=>setOperatingArea(e.target.value)}/><label className="registration-label" htmlFor="reg-docs">Verification documents</label><input id="reg-docs" className="registration-input registration-file" type="file" multiple accept="application/pdf,image/jpeg,image/png" required onChange={e=>setDocuments(Array.from(e.target.files??[]))}/><p className="registration-hint"><FileLock2 size={14}/> Private files · PDF, JPEG or PNG · up to five files, 10 MB each.</p></>}
+        {role==='rescue_team'&&<><label className="registration-label" htmlFor="reg-team-name">Rescue team name</label><input id="reg-team-name" className="registration-input" required value={teamName} onChange={e=>setTeamName(e.target.value)}/><label className="registration-label" htmlFor="reg-capabilities">Capabilities</label><input id="reg-capabilities" className="registration-input" placeholder="Swiftwater, urban search, medical" required value={capabilities} onChange={e=>setCapabilities(e.target.value)}/><label className="registration-label" htmlFor="reg-operating-area">Operating area</label><input id="reg-operating-area" className="registration-input" required value={operatingArea} onChange={e=>setOperatingArea(e.target.value)}/><label className="registration-label" htmlFor="reg-docs">Verification documents</label><input id="reg-docs" className="registration-input registration-file" type="file" multiple accept="application/pdf,image/jpeg,image/png" required onChange={e=>handleDocumentChange(e.target.files)}/><p className="registration-hint"><FileLock2 size={14}/> Private files · PDF, JPEG or PNG · up to five files, 10 MB each.</p></>}
         {role==='coordinator_team'&&<><fieldset className="registration-checks"><legend>Responsibilities requested</legend>{responsibilityLabels.map((label,i)=><label key={label}><input type="checkbox" checked={responsibilities.includes(responsibilityKeys[i])} onChange={()=>toggleResponsibility(responsibilityKeys[i])}/>{label}</label>)}</fieldset><label className="registration-label" htmlFor="reg-responsibilities">Describe responsibilities</label><textarea id="reg-responsibilities" className="registration-input registration-textarea" required value={responsibilityText} onChange={e=>setResponsibilityText(e.target.value)}/></>}
         {role==='resource_provider'&&<><label className="registration-label" htmlFor="reg-resources">Resource categories</label><input id="reg-resources" className="registration-input" placeholder="Water, medical supplies, transport" required value={resourceTypes} onChange={e=>setResourceTypes(e.target.value)}/><label className="registration-label" htmlFor="reg-provider-notes">Provider details</label><textarea id="reg-provider-notes" className="registration-input registration-textarea" value={notes} onChange={e=>setNotes(e.target.value)}/></>}
         {role==='team_member'&&<p className="registration-hint">Team membership and access are granted only after coordinator approval.</p>}

@@ -1,7 +1,10 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const allowedRoles = new Set(['coordinator_team','rescue_team','volunteer','shelter_manager','resource_provider','team_member']);
+const allowedResponsibilities = new Set(['review_applications','manage_alerts','assign_teams','coordinate_resources','manage_shelters']);
 const docTypes = new Set(['application/pdf','image/jpeg','image/png']);
+const nonEmptyList = (value: unknown) =>
+  Array.isArray(value) ? value.map((item) => (typeof item === 'string' ? item.trim() : '')).filter(Boolean) : [];
 const encoder = new TextEncoder();
 const json = (data: unknown, status = 200, origin = '') => new Response(JSON.stringify(data), {
   status, headers: { 'content-type': 'application/json', 'access-control-allow-origin': origin,
@@ -52,10 +55,14 @@ Deno.serve(async (request) => {
     let details: Record<string, unknown>;
     try { details = JSON.parse(safe(form.get('details'), 12000) || '{}') as Record<string, unknown>; }
     catch { return json({ error: 'Application details were invalid. Review the form and try again.' }, 400, origin); }
-    if (!/^\S+@\S+\.\S+$/.test(email) || password.length < 10 || !contactName || !phone || !allowedRoles.has(role)) {
-      return json({ error: 'Check the email, password, contact details and selected account type.' }, 400, origin);
+    const phoneDigits = phone.replace(/\D/g, '');
+    if (!/^\S+@\S+\.\S+$/.test(email) || password.length < 10 || !contactName || phoneDigits.length < 7 || phoneDigits.length > 15 || !allowedRoles.has(role)) {
+      return json({ error: 'Check the email, password, 7-15 digit phone number and selected account type.' }, 400, origin);
     }
-    if (role === 'coordinator_team' && !Array.isArray(details.responsibilities)) return json({ error: 'List the coordinator team responsibilities requested.' }, 400, origin);
+    const requestedResponsibilities = nonEmptyList(details.responsibilities);
+    if (role === 'coordinator_team' && (!requestedResponsibilities.length || !requestedResponsibilities.every((item) => allowedResponsibilities.has(item)))) {
+      return json({ error: 'Select at least one valid coordinator team responsibility.' }, 400, origin);
+    }
 
     let shelterId: string | null = null;
     if (role === 'shelter_manager') {
@@ -83,14 +90,17 @@ Deno.serve(async (request) => {
       details.team_id = teamId;
     }
     if (role === 'rescue_team' && (!safe(details.team_name as string,120) || !safe(details.operating_area as string,240)
-      || !Array.isArray(details.capabilities) || !details.capabilities.length)) {
-      return json({ error: 'Rescue team name and operating area are required.' }, 400, origin);
+      || !nonEmptyList(details.capabilities).length)) {
+      return json({ error: 'Rescue team name, capabilities, and operating area are required.' }, 400, origin);
     }
-    if (role === 'volunteer' && (!Array.isArray(details.skills) || !safe(details.service_area as string,240))) {
-      return json({ error: 'Add volunteer skills and a service area.' }, 400, origin);
+    if (role === 'volunteer' && (!nonEmptyList(details.skills).length || !safe(details.availability as string, 60) || !safe(details.service_area as string,240))) {
+      return json({ error: 'Add volunteer skills, availability, and a service area.' }, 400, origin);
     }
     if (role === 'coordinator_team' && !safe(details.responsibilities_text as string,1000)) {
       return json({ error: 'Describe the coordinator team responsibilities requested.' }, 400, origin);
+    }
+    if (role === 'resource_provider' && !nonEmptyList(details.resource_types).length) {
+      return json({ error: 'List at least one resource category your organization provides.' }, 400, origin);
     }
 
     const files = form.getAll('documents').filter((entry): entry is File => entry instanceof File && entry.size > 0);

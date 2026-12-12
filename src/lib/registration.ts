@@ -18,7 +18,7 @@ async function getJson<T>(path: string, token?: string): Promise<T> {
     apikey: supabaseConfig.anonKey!, ...(token ? { Authorization: `Bearer ${token}` } : {}),
   } });
   const body = await response.json().catch(() => null);
-  if (!response.ok) throw new AuthError((body as { message?: string; msg?: string } | null)?.message ?? (body as { msg?: string } | null)?.msg ?? `Request failed (${response.status}).`, `http_${response.status}`);
+  if (!response.ok) throw new AuthError((body as { message?: string; msg?: string } | null)?.message ?? (body as { msg?: string } | null)?.msg ?? `Request failed (${response.status}).`, `http_${response.status}`, response.status);
   return body as T;
 }
 

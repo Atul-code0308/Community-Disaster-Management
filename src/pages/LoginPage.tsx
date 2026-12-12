@@ -18,7 +18,7 @@ export default function LoginPage() {
   const [notice, setNotice] = useState('');
   const [callbackType, setCallbackType] = useState('');
   const hashType = location.pathname === '/auth/callback' ? (new URLSearchParams(location.hash.slice(1)).get('type') ?? '') : '';
-  const isRecovery = callbackType === 'recovery' || hashType === 'recovery';
+  const isRecovery = callbackType === 'recovery' || hashType === 'recovery' || !!auth.recoveryPending;
 
   useEffect(() => {
     if (location.pathname !== '/auth/callback') return;
@@ -40,7 +40,7 @@ export default function LoginPage() {
     if (!access || !refresh) return;
     setCallbackType(type);
     setBusy(true);
-    void auth.acceptCallback(access, refresh, Number(params.get('expires_in') ?? 3600))
+    void auth.acceptCallback(access, refresh, Number(params.get('expires_in') ?? 3600), type)
       .then(() => { if (type !== 'recovery') setNotice('Your email link has been confirmed. Your account will be available after coordinator approval.'); })
       .catch((e: unknown) => setError(e instanceof Error ? e.message : 'This link could not be verified. Request a fresh link.'))
       .finally(() => setBusy(false));
@@ -56,15 +56,11 @@ export default function LoginPage() {
   async function submit(event: FormEvent) {
     event.preventDefault(); setBusy(true); setError(''); setNotice('');
     try {
-      if (callbackType === 'recovery') {
+      if (isRecovery) {
         if (newPassword.length < 8) throw new Error('Use at least 8 characters for your new password.');
         await auth.setNewPassword(newPassword); setCallbackType(''); setNewPassword(''); setNotice('Password updated. Sign in with your new password.');
       } else {
         await auth.signIn(email, password);
-        if (auth.status === 'unverified') setNotice('Verify your email using the link we sent before signing in.');
-        else if (auth.status === 'pending') setNotice('Your account is pending coordinator approval.');
-        else if (auth.status === 'suspended') setNotice('This account is suspended. Contact your organization administrator.');
-        else if (auth.status === 'unsupported_role') setNotice('Your account is verified, but this role does not have a dashboard in this application yet.');
       }
     } catch (e) {
       const message = e instanceof Error ? e.message : 'Unable to sign in. Please try again.';
@@ -127,7 +123,7 @@ export default function LoginPage() {
 
         <p className="auth-verification"><ShieldCheck size={16} aria-hidden="true" /> New accounts must verify their email and receive coordinator approval before operational access.</p>
         {callbackType === 'signup' && notice && <p className="auth-verification">Email confirmation complete. You can sign in once your account has been approved.</p>}
-        {auth.session && auth.status !== 'authenticated' && <p className="auth-registration-links"><Link to="/application-status">View application status</Link></p>}
+        {auth.session && (auth.status === 'pending' || auth.status === 'more_information_required' || auth.status === 'application_rejected') && <p className="auth-registration-links"><Link to="/application-status">View application status</Link></p>}
         <p className="auth-registration-links">Need an operational account? <Link to="/register">Apply for an account</Link></p>
         <Link className="auth-emergency" to="/request-help"><LifeBuoy size={19} aria-hidden="true" /><span><strong>Request Emergency Help</strong><small>Continue without login</small></span><span aria-hidden="true">→</span></Link>
         <p className="auth-footer">If you are in immediate danger, call your local emergency number first.</p>

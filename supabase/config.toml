@@ -3,3 +3,6 @@ verify_jwt = false
 
 [functions.public-help]
 verify_jwt = false
+
+[functions.sync-sachet-alerts]
+verify_jwt = false

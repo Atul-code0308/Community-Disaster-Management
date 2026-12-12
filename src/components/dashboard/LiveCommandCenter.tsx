@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {Link} from 'react-router-dom';
 import {Button,Card,EmergencyBanner,LoadingState,StatCard,StatusBadge} from '@/components/ui';
 import {LiveApplicationVerifications} from '@/components/dashboard/LiveApplicationVerifications';
+import {ExternalAlertsPanel} from '@/components/dashboard/ExternalAlertsPanel';
 import {PageContainer} from '@/layout/PageContainer';
 import {useAuth} from '@/layout/AuthContext';
 import {useLogisticsQuery} from '@/components/logistics/useLogisticsQuery';
@@ -20,6 +21,7 @@ export default function LiveCommandCenter(){
  <Card title={`7. Resource shortages and availability concerns · ${c.stock_concerns}`}><div className="stack">{!c.stock_concerns&&<p>No low-stock, expired or unavailable inventory items are recorded.</p>}{c.shortages.map(r=><p key={r.id}><strong>{r.name}</strong> · {r.quantity} {r.unit} remaining · {label(r.availability)}{r.expires_on?` · Expires ${r.expires_on}`:''}</p>)}<Link className="btn" to="/resources">Review inventory and allocations</Link></div></Card>
  <Card title="8. Recent operational activity"><ol className="command-activity">{c.activity.map(a=><li key={a.id}><Link to={a.href}>{label(a.summary)}</Link><span>{a.actor} · <time dateTime={a.created_at}>{new Date(a.created_at).toLocaleString()}</time></span></li>)}</ol>{!c.activity.length&&<p>No operational history has been recorded.</p>}</Card>
  </>}
+ <ExternalAlertsPanel/>
  <LiveApplicationVerifications/>
  </div></PageContainer>;
 }

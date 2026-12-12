@@ -44,6 +44,7 @@ function PrivateApplication() {
     if (location.pathname !== '/access-denied') return <Navigate to="/access-denied" replace />;
     return <Outlet/>;
   }
+  if (auth.recoveryPending) return <Navigate to="/auth/callback" replace />;
   if (auth.status !== 'authenticated' || !auth.role) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
   return <Outlet />;
 }

@@ -113,4 +113,54 @@ describe('trusted role dashboard routes',()=>{
     expect(await screen.findByRole('heading',{name:'Resource provider Dashboard'})).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
+
+  it.each([
+    ['volunteer', '/dashboard/coordinator', 'Coordinator Dashboard'],
+    ['rescue_team', '/dashboard/coordinator', 'Coordinator Dashboard'],
+    ['team_member', '/dashboard/coordinator', 'Coordinator Dashboard'],
+    ['resource_provider', '/dashboard/rescue_team', 'Rescue team Dashboard'],
+    ['shelter_manager', '/dashboard/coordinator', 'Coordinator Dashboard'],
+    ['coordinator_team', '/dashboard/coordinator', 'Coordinator Dashboard'],
+    ['coordinator', '/dashboard/volunteer', 'Volunteer Dashboard'],
+  ] as const)('denies %s direct URL navigation to %s', async (activeRole, targetPath, blockedHeading) => {
+    const view = open(targetPath, activeRole);
+    expect(await screen.findAllByRole('heading', { name: 'Access unavailable' })).toHaveLength(1);
+    expect(screen.queryByRole('heading', { name: blockedHeading })).toBeNull();
+    view.unmount();
+  });
+
+  it('blocks direct URL access to restricted operational pages for unauthorized roles', async () => {
+    const providerOnShelters = open('/shelters', 'resource_provider');
+    expect(await screen.findByRole('heading', { name: 'Restricted access' })).toBeInTheDocument();
+    providerOnShelters.unmount();
+
+    const shelterOnAssignments = open('/assignments', 'shelter_manager');
+    expect(await screen.findByRole('heading', { name: 'Restricted access' })).toBeInTheDocument();
+    shelterOnAssignments.unmount();
+
+    const volunteerOnMatrix = open('/response-matrix', 'volunteer');
+    expect(await screen.findByRole('heading', { name: 'Coordinator access only' })).toBeInTheDocument();
+    volunteerOnMatrix.unmount();
+
+    const providerOnAssignments = open('/assignments', 'resource_provider');
+    expect(await screen.findByRole('heading', { name: 'Restricted access' })).toBeInTheDocument();
+    providerOnAssignments.unmount();
+
+    for (const path of ['/response-matrix', '/volunteers', '/analytics', '/assignments', '/resources', '/shelters', '/settings']) {
+      const ct = open(path, 'coordinator_team');
+      expect(await screen.findByRole('heading', { name: /coordinator access only|restricted access/i })).toBeInTheDocument();
+      ct.unmount();
+    }
+  });
+
+  it('ignores browser-tampered role fields in storage and enforces the backend membership role on reload', async () => {
+    vi.stubEnv('VITE_SUPABASE_URL', 'https://project.example.test');
+    vi.stubEnv('VITE_SUPABASE_ANON_KEY', 'publishable-test-key');
+    window.localStorage.setItem('cdarm.auth.session', JSON.stringify({ ...session, role: 'coordinator', user: { ...session.user, role: 'coordinator' } }));
+    const fetchMock = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify([{ role: 'volunteer', verified_at: '2026-10-30T00:00:00Z', account_status: 'active', organization_id: 'org-1', community_id: 'community-1' }]), { status: 200 }));
+    vi.stubGlobal('fetch', (input: RequestInfo | URL, init?: RequestInit) => String(input).includes('/rest/v1/rpc/') ? Promise.resolve(new Response(JSON.stringify({ records: [], total: 0, unread: 0 }))) : fetchMock(input, init));
+    render(<AuthProvider><MemoryRouter initialEntries={['/dashboard/coordinator']}><App /></MemoryRouter></AuthProvider>);
+    expect(await screen.findAllByRole('heading', { name: 'Access unavailable' })).toHaveLength(1);
+    expect(screen.queryByRole('heading', { name: 'Coordinator Dashboard' })).toBeNull();
+  });
 });

@@ -79,4 +79,56 @@ describe('role-specific registration',()=>{
     expect([...select.options].map(o=>o.value)).not.toContain('coordinator');
     expect(screen.getByText(/Coordinator accounts are not publicly registered/i)).toBeInTheDocument();
   });
+
+  it('rejects invalid phone numbers on step 1 before progressing',async()=>{
+    vi.stubGlobal('fetch',vi.fn().mockResolvedValue(json(options)));
+    const user=userEvent.setup();
+    render(<MemoryRouter><RegistrationPage/></MemoryRouter>);
+    await screen.findByLabelText('Account type');
+    await user.type(screen.getByLabelText('Full name / team leader name'),'Jordan Example');
+    await user.type(screen.getByLabelText('Email address'),'jordan@example.test');
+    await user.type(screen.getByLabelText('Contact phone'),'123');
+    await user.type(screen.getByLabelText('Password'),'a-long-test-password');
+    await user.click(screen.getByRole('button',{name:'Continue'}));
+    expect(await screen.findByRole('alert')).toHaveTextContent(/7-15 digit contact number/i);
+    expect(screen.queryByLabelText('Skills')).toBeNull();
+  });
+
+  it('explains unavailable options when all shelters are claimed or no teams are accepting members',async()=>{
+    vi.stubGlobal('fetch',vi.fn().mockResolvedValue(json({scopes:options.scopes,teams:[],shelters:[]})));
+    const user=userEvent.setup();
+    render(<MemoryRouter><RegistrationPage/></MemoryRouter>);
+    await user.selectOptions(await screen.findByLabelText('Account type'),'shelter_manager');
+    await user.type(screen.getByLabelText('Full name / team leader name'),'Jordan Example');
+    await user.type(screen.getByLabelText('Email address'),'jordan@example.test');
+    await user.type(screen.getByLabelText('Contact phone'),'5550100');
+    await user.type(screen.getByLabelText('Password'),'a-long-test-password');
+    await user.click(screen.getByRole('button',{name:'Continue'}));
+    expect(await screen.findByText(/already have an assigned manager/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button',{name:'Back'}));
+    await user.selectOptions(screen.getByLabelText('Account type'),'team_member');
+    await user.click(screen.getByRole('button',{name:'Continue'}));
+    expect(await screen.findByText(/No response teams are currently accepting new members/i)).toBeInTheDocument();
+  });
+
+  it('rejects unsupported rescue team verification document types before review',async()=>{
+    vi.stubGlobal('fetch',vi.fn().mockResolvedValue(json(options)));
+    const user=userEvent.setup();
+    render(<MemoryRouter><RegistrationPage/></MemoryRouter>);
+    await user.selectOptions(await screen.findByLabelText('Account type'),'rescue_team');
+    await user.type(screen.getByLabelText('Full name / team leader name'),'Jordan Example');
+    await user.type(screen.getByLabelText('Email address'),'jordan@example.test');
+    await user.type(screen.getByLabelText('Contact phone'),'5550100');
+    await user.type(screen.getByLabelText('Password'),'a-long-test-password');
+    await user.click(screen.getByRole('button',{name:'Continue'}));
+    await user.selectOptions(await screen.findByLabelText('Approved organization and community'),'org-1:community-1');
+    await user.type(screen.getByLabelText('Rescue team name'),'North Rescue');
+    await user.type(screen.getByLabelText('Capabilities'),'Swiftwater');
+    await user.type(screen.getByLabelText('Operating area'),'North district');
+    const badDoc=new File(['plain text'],'notes.txt',{type:'text/plain'});
+    fireEvent.change(screen.getByLabelText('Verification documents'),{target:{files:[badDoc]}});
+    expect(await screen.findByRole('alert')).toHaveTextContent(/PDF, JPEG, or PNG/i);
+    expect(screen.queryByRole('heading',{name:'Review your application'})).toBeNull();
+  });
 });

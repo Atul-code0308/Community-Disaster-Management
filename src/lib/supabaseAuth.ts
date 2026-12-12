@@ -11,11 +11,20 @@ export const supabaseConfig = {
   get configured() { return !!this.url && !!this.anonKey; },
 };
 
-export class AuthError extends Error { constructor(message: string, readonly code?: string) { super(message); this.name = 'AuthError'; } }
+export class AuthError extends Error {
+  constructor(
+    message: string,
+    readonly code?: string,
+    readonly status?: number,
+  ) {
+    super(message);
+    this.name = 'AuthError';
+  }
+}
 function apiError(payload: unknown, fallback: string, status: number): AuthError {
   const data = payload as { msg?: string; message?: string; error_description?: string; error?: string; code?: string } | null;
   const code = data?.code ?? data?.error ?? `http_${status}`;
-  return new AuthError(data?.msg ?? data?.message ?? data?.error_description ?? fallback, code);
+  return new AuthError(data?.msg ?? data?.message ?? data?.error_description ?? fallback, code, status);
 }
 async function request<T>(path: string, init: RequestInit = {}, token?: string): Promise<T> {
   if (!supabaseConfig.configured) throw new AuthError('Authentication is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, then restart the app.', 'config_missing');
@@ -66,10 +75,11 @@ export async function sendPasswordReset(email: string, redirectTo?: string): Pro
 export async function passwordFromRecovery(accessToken: string, password: string): Promise<void> {
   await request('/auth/v1/user', { method: 'PUT', body: JSON.stringify({ password }) }, accessToken);
 }
-export async function sessionFromCallback(accessToken: string, refreshToken: string, expiresIn: number): Promise<AuthSession> {
+export async function sessionFromCallback(accessToken: string, refreshToken: string, expiresIn: number, persist = true): Promise<AuthSession> {
   const user = await request<AuthUser>('/auth/v1/user', { method: 'GET' }, accessToken);
   const session: AuthSession = { access_token: accessToken, refresh_token: refreshToken, expires_at: Math.floor(Date.now() / 1000) + expiresIn, user };
-  saveSession(session); return session;
+  if (persist) saveSession(session); else saveSession(null);
+  return session;
 }
 export async function getMemberships(session: AuthSession): Promise<Membership[]> {
   return request<Membership[]>(`/rest/v1/memberships?select=role,verified_at,account_status,community_id,organization_id&user_id=eq.${encodeURIComponent(session.user.id)}`,

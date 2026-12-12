@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
-import { AuthProvider } from './layout/AuthContext';
+import { useAuth, AuthProvider } from './layout/AuthContext';
 
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json' } });
@@ -68,6 +68,7 @@ describe('Supabase auth flows and callbacks', () => {
     open('/auth/callback#access_token=recovery-access&refresh_token=recovery-refresh&expires_in=3600&type=recovery');
     expect(await screen.findByRole('heading', { name: 'Set a new password' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Coordinator Dashboard' })).toBeNull();
+    expect(localStorage.getItem('cdarm.auth.session')).toBeNull();
 
     const user = userEvent.setup();
     await user.type(screen.getByLabelText('New password'), 'updated-secret-pw');
@@ -105,5 +106,132 @@ describe('Supabase auth flows and callbacks', () => {
     expect(await screen.findByRole('heading', { name: 'Access unavailable' })).toBeInTheDocument();
     expect(screen.getByText(/This account is suspended/i)).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Coordinator Dashboard' })).toBeNull();
+  });
+
+  it('clears stored session and redirects to login when backend rejects an expired session with HTTP 401', async () => {
+    localStorage.setItem(
+      'cdarm.auth.session',
+      JSON.stringify({
+        access_token: 'expired-access-token',
+        refresh_token: 'expired-refresh-token',
+        expires_at: Math.floor(Date.now() / 1000) + 3600,
+        user: { id: 'user-coord', email: 'coord@example.test', email_confirmed_at: '2026-12-01T00:00:00Z' },
+      }),
+    );
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValueOnce(json({ code: 'PGRST301', message: 'Unauthorized session' }, 401)),
+    );
+    open('/dashboard/coordinator');
+    expect(await screen.findByRole('heading', { name: /Sign in/i })).toBeInTheDocument();
+    expect(localStorage.getItem('cdarm.auth.session')).toBeNull();
+  });
+
+  it('rejects invalid password credentials without creating a session', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValueOnce(json({ msg: 'Invalid login credentials', code: 'invalid_credentials' }, 400)),
+    );
+    open('/login');
+    const user = userEvent.setup();
+    await user.type(await screen.findByLabelText('Email address'), 'responder@example.test');
+    await user.type(screen.getByLabelText('Password'), 'wrong-password');
+    await user.click(screen.getByRole('button', { name: 'Sign in' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Email or password is incorrect.');
+    expect(localStorage.getItem('cdarm.auth.session')).toBeNull();
+  });
+
+  it('clears an expired session when startup refresh fails and blocks dashboard access', async () => {
+    localStorage.setItem(
+      'cdarm.auth.session',
+      JSON.stringify({
+        access_token: 'stale-access',
+        refresh_token: 'expired-refresh',
+        expires_at: 0,
+        user: { id: 'user-coord', email: 'coord@example.test', email_confirmed_at: '2026-12-01T00:00:00Z' },
+      }),
+    );
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValueOnce(json({ error: 'invalid_grant', error_description: 'Invalid Refresh Token' }, 400)),
+    );
+    open('/dashboard/coordinator');
+    expect(await screen.findByRole('heading', { name: /Sign in/i })).toBeInTheDocument();
+    expect(screen.getByText(/Your session expired/i)).toBeInTheDocument();
+    expect(localStorage.getItem('cdarm.auth.session')).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'Coordinator Dashboard' })).toBeNull();
+  });
+
+  it('revokes an active dashboard session immediately when reloadAccount sees suspended backend membership', async () => {
+    localStorage.setItem(
+      'cdarm.auth.session',
+      JSON.stringify({
+        access_token: 'access-active-then-suspended',
+        refresh_token: 'refresh-active-then-suspended',
+        expires_at: Math.floor(Date.now() / 1000) + 3600,
+        user: { id: 'user-vol', email: 'vol@example.test', email_confirmed_at: '2026-12-01T00:00:00Z' },
+      }),
+    );
+    let membershipCall = 0;
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
+      const u = String(input);
+      if (u.includes('/rest/v1/memberships')) {
+        membershipCall += 1;
+        return json([
+          {
+            role: 'volunteer',
+            verified_at: '2026-12-01T00:00:00Z',
+            account_status: membershipCall === 1 ? 'active' : 'suspended',
+            organization_id: 'org-1',
+            community_id: 'comm-1',
+          },
+        ]);
+      }
+      if (u.includes('responder_roster')) return json({ teams: [], volunteers: [] });
+      if (u.includes('list_assignments')) return json({ records: [], total: 0, completed_count: 0 });
+      if (u.includes('/rest/v1/rpc/')) return json({ records: [], total: 0, unread: 0 });
+      return json([]);
+    }));
+    function ReloadButton() {
+      const { reloadAccount } = useAuth();
+      return <button type="button" onClick={() => void reloadAccount()}>Trigger suspension check</button>;
+    }
+    render(
+      <AuthProvider>
+        <MemoryRouter initialEntries={['/dashboard/volunteer']}>
+          <ReloadButton />
+          <App />
+        </MemoryRouter>
+      </AuthProvider>,
+    );
+    expect(await screen.findByRole('heading', { name: 'Volunteer Dashboard' })).toBeInTheDocument();
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Trigger suspension check' }));
+    expect(await screen.findByRole('heading', { name: 'Access unavailable' })).toBeInTheDocument();
+    expect(screen.getByText(/This account is suspended/i)).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Volunteer Dashboard' })).toBeNull();
+  });
+
+  it('redirects away from operational dashboards while password recovery is pending', async () => {
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(json({ id: 'user-coord', email: 'coord@example.test', email_confirmed_at: '2026-12-01T00:00:00Z' }))
+      .mockResolvedValueOnce(json([{ role: 'coordinator', verified_at: '2026-12-01T00:00:00Z', account_status: 'active', organization_id: 'org-1', community_id: 'comm-1' }]));
+    vi.stubGlobal('fetch', fetchMock);
+    function RecoveryNavProbe() {
+      const { recoveryPending } = useAuth();
+      return recoveryPending ? <span data-testid="recovery-guard">recovery-locked</span> : null;
+    }
+    render(
+      <AuthProvider>
+        <MemoryRouter initialEntries={['/auth/callback#access_token=rec-1&refresh_token=rec-ref&expires_in=3600&type=recovery']}>
+          <RecoveryNavProbe />
+          <App />
+        </MemoryRouter>
+      </AuthProvider>,
+    );
+    expect(await screen.findByTestId('recovery-guard')).toHaveTextContent('recovery-locked');
+    expect(await screen.findByRole('heading', { name: 'Set a new password' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Coordinator Dashboard' })).toBeNull();
+    expect(localStorage.getItem('cdarm.auth.session')).toBeNull();
   });
 });

@@ -13,10 +13,11 @@ export function RoleGuard({ children }: { children: ReactNode }) {
   const { role } = useRole();
   const item = NAV_ITEMS.find((n) => n.path === pathname);
   if (isAllowed(item, role)) return <>{children}</>;
+  const coordinatorOnly = item?.roles?.length === 1 && item.roles[0] === 'coordinator';
   return (
     <PageContainer title={item?.label ?? 'Restricted'} description="This page is not part of your role.">
-      <EmptyState level={2} icon={<Lock size={28} />} title="Coordinator access only"
-        description={`${item?.label ?? 'This page'} contains coordinator controls. You are signed in as ${ROLE_META[role].label.toLowerCase()}, so your Dashboard shows what is assigned to your team. Contact your coordinator through Messages if you need a decision.`}
+      <EmptyState level={2} icon={<Lock size={28} />} title={coordinatorOnly ? 'Coordinator access only' : 'Restricted access'}
+        description={`${item?.label ?? 'This page'} is restricted to authorized roles. You are signed in as ${ROLE_META[role].label.toLowerCase()}, so your Dashboard shows what is authorized for your account. Contact your coordinator through Messages if you need access.`}
         action={<Link to="/" className="btn btn--primary btn--md">Back to my dashboard</Link>} />
     </PageContainer>
   );

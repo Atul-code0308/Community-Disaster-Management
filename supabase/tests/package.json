@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node session23.mjs && node session24.mjs && node session25.mjs && node session26.mjs && node session27.mjs && node session28.mjs && node session29.mjs"
+    "test": "node session23.mjs && node session24.mjs && node session25.mjs && node session26.mjs && node session27.mjs && node session28.mjs && node session29.mjs && node session30_rbac_rls.mjs && node session31_external_alerts.mjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.5.15"

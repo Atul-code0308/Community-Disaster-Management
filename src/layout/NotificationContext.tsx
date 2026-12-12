@@ -1,18 +1,19 @@
 import {invalidateOperationalQueries} from '@/lib/operationalUpdates';
-import {createContext,useContext,useEffect,useState,type ReactNode} from 'react';
+import {createContext,useContext,useEffect,useRef,useState,type ReactNode} from 'react';
 import {useAuth} from './AuthContext';
 import {useLogisticsQuery} from '@/components/logistics/useLogisticsQuery';
 import {incidentDemoMode} from '@/lib/incidentBackend';
 import {subscribeAlertUpdates,type RealtimeState} from '@/lib/alertRealtime';
 import type {NotificationResult} from '@/lib/alertBackend';
 export function useNotificationConnection(){
- const {session,membership}=useAuth();const [revision,setRevision]=useState(0);const [realtime,setRealtime]=useState<RealtimeState>('Not configured');
+ const {session,membership,reloadAccount}=useAuth();const [revision,setRevision]=useState(0);const [realtime,setRealtime]=useState<RealtimeState>('Not configured');
+ const reloadRef=useRef(reloadAccount);reloadRef.current=reloadAccount;
  const community=membership?.community_id??null;
  useEffect(()=>{
   if(!session||incidentDemoMode)return;
   let debounce:ReturnType<typeof setTimeout>|undefined;
   const refresh=()=>{if(debounce)return;debounce=setTimeout(()=>{debounce=undefined;setRevision(x=>x+1);invalidateOperationalQueries();},200);};
-  const stop=subscribeAlertUpdates(session,community,refresh,setRealtime);
+  const stop=subscribeAlertUpdates(session,community,refresh,setRealtime,()=>void reloadRef.current());
   const timer=setInterval(refresh,60000);window.addEventListener('focus',refresh);
   return ()=>{stop();clearTimeout(debounce);clearInterval(timer);window.removeEventListener('focus',refresh);};
  },[session?.user.id,session?.access_token,community]);

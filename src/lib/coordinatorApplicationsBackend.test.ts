@@ -216,4 +216,42 @@ describe('coordinatorApplicationsBackend', () => {
     expect(detail.history).toHaveLength(1);
     expect(detail.documents).toHaveLength(1);
   });
+
+  it('submits valid rejections with a note, blocks non-coordinator_team responsibility assignment, and surfaces 403/42501 rejections', async () => {
+    vi.stubEnv('VITE_SUPABASE_URL', 'https://project.example.test');
+    vi.stubEnv('VITE_SUPABASE_ANON_KEY', 'anon-key');
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(json(null))
+      .mockResolvedValueOnce(json({ code: '42501', message: 'not authorized to review this application' }, 403));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(
+      reviewAccountApplication(session, coordinatorMembership, {
+        application: makeApp({ requested_role: 'volunteer' }),
+        decision: 'approved',
+        assignedResponsibilities: ['manage_alerts'],
+      }),
+    ).rejects.toThrow(/coordinator team/i);
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    await reviewAccountApplication(session, coordinatorMembership, {
+      application: makeApp({ requested_role: 'volunteer' }),
+      decision: 'rejected',
+      note: 'Verification credentials incomplete.',
+    });
+    expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body))).toEqual({
+      p_application: 'app-1',
+      p_decision: 'rejected',
+      p_note: 'Verification credentials incomplete.',
+      p_assigned_responsibilities: [],
+    });
+
+    await expect(
+      reviewAccountApplication(session, coordinatorMembership, {
+        application: makeApp({ requested_role: 'volunteer' }),
+        decision: 'approved',
+      }),
+    ).rejects.toThrow(/not authorized to review this application/i);
+  });
 });

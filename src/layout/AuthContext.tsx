@@ -6,8 +6,9 @@ import { isRole } from '@/lib/roles';
 export type AuthStatus = 'loading' | 'config_missing' | 'signed_out' | 'unverified' | 'pending' | 'suspended' | 'more_information_required' | 'application_rejected' | 'unsupported_role' | 'account_check_failed' | 'authenticated';
 export interface AuthContextValue {
   status: AuthStatus; session: AuthSession | null; role: BackendRole | null; membership: Membership | null; message: string | null;
+  recoveryPending?: boolean;
   signIn(email: string, password: string): Promise<void>; signOut(): Promise<void>; reloadAccount(): Promise<void>;
-  acceptCallback(accessToken: string, refreshToken: string, expiresIn: number): Promise<void>; setNewPassword(password: string): Promise<void>;
+  acceptCallback(accessToken: string, refreshToken: string, expiresIn: number, callbackType?: string): Promise<void>; setNewPassword(password: string): Promise<void>;
 }
 export const AuthContext = createContext<AuthContextValue | null>(null);
 
@@ -17,9 +18,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [role, setRole] = useState<BackendRole | null>(null);
   const [membership, setMembership] = useState<Membership | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const [recoveryPending, setRecoveryPending] = useState(false);
 
-  const inspectAccount = useCallback(async (active: AuthSession) => {
-    setSession(active); setRole(null); setMembership(null); setStatus('loading');
+  const inspectAccount = useCallback(async (active: AuthSession, silent = false) => {
+    setSession(active);
+    if (!silent) {
+      setRole(null); setMembership(null); setStatus('loading');
+    }
     if (!active.user.email_confirmed_at) { setRole(null); setMembership(null); setStatus('unverified'); return; }
     try {
       const memberships = await getMemberships(active);
@@ -36,14 +41,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       setRole(activeMembership.role); setMembership(activeMembership); setStatus('authenticated'); setMessage(null);
     } catch (error) {
-      if (error instanceof AuthError && (error.code === 'invalid_token' || error.code === 'http_401' || error.message.toLowerCase().includes('jwt'))) {
+      if (error instanceof AuthError && (error.status === 401 || error.code === 'invalid_token' || error.code === 'http_401' || error.message.toLowerCase().includes('jwt'))) {
         saveSession(null); setSession(null); setRole(null); setMembership(null); setStatus('signed_out'); setMessage('Your session expired. Sign in again to continue.');
       } else { setRole(null); setMembership(null); setStatus('account_check_failed'); setMessage('We could not verify your account status. Check your connection and try again.'); }
     }
   }, []);
 
   const signIn = useCallback(async (email: string, password: string) => {
-    setMessage(null); setStatus('loading');
+    setMessage(null); setRecoveryPending(false); setStatus('loading');
     try { const next = await authSignIn(email, password); await inspectAccount(next); }
     catch (error) {
       setSession(null); setRole(null); setMembership(null); saveSession(null); setStatus('signed_out');
@@ -56,19 +61,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signOut = useCallback(async () => {
     const current = session;
-    setStatus('signed_out'); setSession(null); setRole(null); setMembership(null); setMessage(null); saveSession(null);
+    setStatus('signed_out'); setSession(null); setRole(null); setMembership(null); setMessage(null); setRecoveryPending(false); saveSession(null);
     if (current) { try { await authSignOut(current); } catch { /* local session is already cleared */ } }
   }, [session]);
   const reloadAccount = useCallback(async () => {
-    if (session) await inspectAccount(session);
+    if (session) await inspectAccount(session, true);
   }, [inspectAccount, session]);
-  const acceptCallback = useCallback(async (accessToken: string, refreshToken: string, expiresIn: number) => {
-    const restored = await sessionFromCallback(accessToken, refreshToken, expiresIn);
+  const acceptCallback = useCallback(async (accessToken: string, refreshToken: string, expiresIn: number, callbackType?: string) => {
+    const isRecoveryCallback = callbackType === 'recovery';
+    setRecoveryPending(isRecoveryCallback);
+    const restored = await sessionFromCallback(accessToken, refreshToken, expiresIn, !isRecoveryCallback);
     await inspectAccount(restored);
   }, [inspectAccount]);
   const setNewPassword = useCallback(async (password: string) => {
     if (!session) throw new AuthError('This password reset link has expired. Request a new one.', 'session_missing');
     await passwordFromRecovery(session.access_token, password);
+    setRecoveryPending(false);
     await signOut();
   }, [session, signOut]);
 
@@ -94,15 +102,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [inspectAccount]);
 
   useEffect(() => {
-    if (!session || status !== 'authenticated') return;
+    if (!session || status !== 'authenticated' || recoveryPending) return;
     const delay = Math.max(10_000, session.expires_at * 1000 - Date.now() - 60_000);
     const timer = window.setTimeout(() => {
       void refreshSession(session).then(inspectAccount).catch(() => { saveSession(null); setSession(null); setRole(null); setMembership(null); setStatus('signed_out'); setMessage('Your session expired. Sign in again to continue.'); });
     }, delay);
     return () => window.clearTimeout(timer);
-  }, [session, status, inspectAccount]);
+  }, [session, status, recoveryPending, inspectAccount]);
 
-  const value = useMemo(() => ({ status, session, role, membership, message, signIn, signOut, reloadAccount, acceptCallback, setNewPassword }), [status, session, role, membership, message, signIn, signOut, reloadAccount, acceptCallback, setNewPassword]);
+  const value = useMemo(() => ({ status, session, role, membership, message, recoveryPending, signIn, signOut, reloadAccount, acceptCallback, setNewPassword }), [status, session, role, membership, message, recoveryPending, signIn, signOut, reloadAccount, acceptCallback, setNewPassword]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 export function useAuth() {

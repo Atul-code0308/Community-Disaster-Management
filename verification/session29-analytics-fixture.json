@@ -103,100 +103,100 @@
   "command": {
     "activity": [
       {
-        "id": "33b619ef-52bd-43fd-8bb4-7353f8d3ac4c",
+        "id": "18897e00-ec0f-4e77-aa39-1dbb9d5b8511",
         "href": "/alerts?alert=00000000-0000-4000-8000-000000000341",
         "actor": "System / community member",
         "summary": "Alert: published",
         "actor_id": null,
-        "created_at": "2026-11-12T15:18:00.982+00:00"
+        "created_at": "2026-12-12T21:16:11.869+00:00"
       },
       {
-        "id": "d9ee6c50-40ef-477b-bfee-bf28d8818880",
-        "href": "/alerts?alert=00000000-0000-4000-8000-000000000340",
-        "actor": "System / community member",
-        "summary": "Alert: published",
-        "actor_id": null,
-        "created_at": "2026-11-12T15:18:00.982+00:00"
-      },
-      {
-        "id": "deb1b847-92f2-474f-8a1b-a5cbcb8443c2",
+        "id": "1e3a6910-e93b-4610-a5ad-5d87f60a8cf7",
         "href": "/alerts?alert=00000000-0000-4000-8000-000000000342",
         "actor": "System / community member",
         "summary": "Alert: draft",
         "actor_id": null,
-        "created_at": "2026-11-12T15:18:00.982+00:00"
+        "created_at": "2026-12-12T21:16:11.869+00:00"
       },
       {
-        "id": "086dff95-62ef-4a06-93b7-10a2789da852",
-        "href": "/response-matrix?help=00000000-0000-4000-8000-000000000306",
+        "id": "e928c7de-c6ad-4cbb-b9c8-8a7b7c6dd511",
+        "href": "/alerts?alert=00000000-0000-4000-8000-000000000340",
         "actor": "System / community member",
-        "summary": "Help request: provided",
+        "summary": "Alert: published",
         "actor_id": null,
-        "created_at": "2026-11-12T15:18:00.913+00:00"
+        "created_at": "2026-12-12T21:16:11.869+00:00"
       },
       {
-        "id": "45ce1598-e071-4ddc-a47a-acbff60ec546",
-        "href": "/assignments",
-        "actor": "System / community member",
-        "summary": "Assignment: completed",
-        "actor_id": null,
-        "created_at": "2026-11-12T15:18:00.913+00:00"
-      },
-      {
-        "id": "6ec7c874-3c21-4bdf-bff6-28b3c0019521",
-        "href": "/response-matrix?incident=00000000-0000-4000-8000-000000000302",
-        "actor": "System / community member",
-        "summary": "Incident: submitted",
-        "actor_id": null,
-        "created_at": "2026-11-12T15:18:00.913+00:00"
-      },
-      {
-        "id": "8c734029-efab-42db-8e84-ce3e6ae32155",
-        "href": "/response-matrix?incident=00000000-0000-4000-8000-000000000303",
-        "actor": "System / community member",
-        "summary": "Incident: closed",
-        "actor_id": null,
-        "created_at": "2026-11-12T15:18:00.913+00:00"
-      },
-      {
-        "id": "bf1b8d05-f7fa-41cf-8d93-12ea9abea1c3",
-        "href": "/assignments",
-        "actor": "System / community member",
-        "summary": "Assignment: completed",
-        "actor_id": null,
-        "created_at": "2026-11-12T15:18:00.913+00:00"
-      },
-      {
-        "id": "c9f5517c-9757-4e60-8163-663c856bc748",
-        "href": "/response-matrix?incident=00000000-0000-4000-8000-000000000300",
-        "actor": "System / community member",
-        "summary": "Incident: in_progress",
-        "actor_id": null,
-        "created_at": "2026-11-12T15:18:00.913+00:00"
-      },
-      {
-        "id": "d630705c-bb59-4f6f-b799-deb6e3e1cc2a",
-        "href": "/response-matrix?help=00000000-0000-4000-8000-000000000305",
-        "actor": "System / community member",
-        "summary": "Help request: submitted",
-        "actor_id": null,
-        "created_at": "2026-11-12T15:18:00.913+00:00"
-      },
-      {
-        "id": "ecab671a-8580-4427-8243-4e009bea64d3",
+        "id": "3398603e-b66c-4d90-b328-5c93cf33c4b2",
         "href": "/resources",
         "actor": "System / community member",
         "summary": "Resource: allocated",
         "actor_id": null,
-        "created_at": "2026-11-12T15:18:00.913+00:00"
+        "created_at": "2026-12-12T21:16:11.775+00:00"
       },
       {
-        "id": "ed2b69ac-8927-4516-8f71-d46c83df59d5",
+        "id": "476edec7-8426-4187-9910-2d547e440860",
+        "href": "/assignments",
+        "actor": "System / community member",
+        "summary": "Assignment: completed",
+        "actor_id": null,
+        "created_at": "2026-12-12T21:16:11.775+00:00"
+      },
+      {
+        "id": "5e6c249f-b839-43c2-a14f-e34bd4b98522",
+        "href": "/response-matrix?help=00000000-0000-4000-8000-000000000305",
+        "actor": "System / community member",
+        "summary": "Help request: submitted",
+        "actor_id": null,
+        "created_at": "2026-12-12T21:16:11.775+00:00"
+      },
+      {
+        "id": "686d4a9e-d6d1-4bbb-a818-8c62d29d5e6c",
+        "href": "/response-matrix?incident=00000000-0000-4000-8000-000000000302",
+        "actor": "System / community member",
+        "summary": "Incident: submitted",
+        "actor_id": null,
+        "created_at": "2026-12-12T21:16:11.775+00:00"
+      },
+      {
+        "id": "74ddd26c-29be-49f0-8ba3-071594f18c67",
+        "href": "/response-matrix?incident=00000000-0000-4000-8000-000000000303",
+        "actor": "System / community member",
+        "summary": "Incident: closed",
+        "actor_id": null,
+        "created_at": "2026-12-12T21:16:11.775+00:00"
+      },
+      {
+        "id": "98b749f7-5859-40fc-a037-446e45a1ba29",
         "href": "/response-matrix?incident=00000000-0000-4000-8000-000000000301",
         "actor": "System / community member",
         "summary": "Incident: resolved",
         "actor_id": null,
-        "created_at": "2026-11-12T15:18:00.913+00:00"
+        "created_at": "2026-12-12T21:16:11.775+00:00"
+      },
+      {
+        "id": "9f535876-ca06-47bf-ac8e-da09ecf68598",
+        "href": "/assignments",
+        "actor": "System / community member",
+        "summary": "Assignment: completed",
+        "actor_id": null,
+        "created_at": "2026-12-12T21:16:11.775+00:00"
+      },
+      {
+        "id": "a7d709e8-3c78-45e6-b691-08694e8088a9",
+        "href": "/response-matrix?help=00000000-0000-4000-8000-000000000306",
+        "actor": "System / community member",
+        "summary": "Help request: provided",
+        "actor_id": null,
+        "created_at": "2026-12-12T21:16:11.775+00:00"
+      },
+      {
+        "id": "f0b4f4d4-d4f6-4864-b0b6-56b00304206e",
+        "href": "/response-matrix?incident=00000000-0000-4000-8000-000000000300",
+        "actor": "System / community member",
+        "summary": "Incident: in_progress",
+        "actor_id": null,
+        "created_at": "2026-12-12T21:16:11.775+00:00"
       }
     ],
     "incidents": [
@@ -204,17 +204,17 @@
         "id": "00000000-0000-4000-8000-000000000300",
         "title": "Flood A",
         "priority": "critical",
-        "updated_at": "2026-11-12T15:18:00.913+00:00",
+        "updated_at": "2026-12-12T21:16:11.775+00:00",
         "workflow_status": "in_progress",
-        "reference_number": "INC-f41da500-0a4b-466e-953f-fa8ad718e4c6"
+        "reference_number": "INC-cd2239ac-1f52-4c47-a03a-c9fda48e7752"
       },
       {
         "id": "00000000-0000-4000-8000-000000000302",
         "title": "Flood C",
         "priority": "low",
-        "updated_at": "2026-11-12T15:18:00.913+00:00",
+        "updated_at": "2026-12-12T21:16:11.775+00:00",
         "workflow_status": "submitted",
-        "reference_number": "INC-d454f835-4cac-4cb7-a75c-05b8ed5befc6"
+        "reference_number": "INC-eb43032d-9309-4368-b0f0-cf02354892a8"
       }
     ],
     "shortages": [
@@ -241,7 +241,7 @@
       {
         "id": "00000000-0000-4000-8000-000000000340",
         "title": "Current critical warning",
-        "updated_at": "2026-11-12T15:18:00.982+00:00",
+        "updated_at": "2026-12-12T21:16:11.869+00:00",
         "affected_location": "QA river"
       }
     ],
@@ -271,5 +271,5 @@
     "resource_available_items": 2
   },
   "community": "Test community",
-  "generated_at": "2026-11-12T15:18:00.996+00:00"
+  "generated_at": "2026-12-12T21:16:11.886+00:00"
 }

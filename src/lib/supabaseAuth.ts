@@ -2,8 +2,10 @@ export interface AuthUser { id: string; email: string; email_confirmed_at?: stri
 export interface AuthSession { access_token: string; refresh_token: string; expires_at: number; user: AuthUser }
 export type BackendRole = 'coordinator' | 'coordinator_team' | 'rescue_team' | 'team_member' | 'volunteer' | 'shelter_manager' | 'resource_provider' | 'requester';
 export interface Membership { role: BackendRole; verified_at: string | null; account_status: 'active' | 'suspended'; community_id: string | null; organization_id: string }
+export interface WorkspaceMeta { organizations: Record<string, string>; communities: Record<string, { name: string; organization_id: string }> }
 
 const STORAGE_KEY = 'cdarm.auth.session';
+const WORKSPACE_KEY = 'cdarm.auth.workspace';
 const env = import.meta.env as ImportMetaEnv & { VITE_SUPABASE_URL?: string; VITE_SUPABASE_ANON_KEY?: string };
 export const supabaseConfig = {
   get url() { return env.VITE_SUPABASE_URL?.replace(/\/$/, ''); },
@@ -81,7 +83,35 @@ export async function sessionFromCallback(accessToken: string, refreshToken: str
   if (persist) saveSession(session); else saveSession(null);
   return session;
 }
+export function membershipKey(m: Pick<Membership, 'organization_id' | 'community_id' | 'role'>): string {
+  return `${m.organization_id}:${m.community_id ?? ''}:${m.role}`;
+}
+export function saveWorkspaceSelection(userId: string | null, key: string | null) {
+  try {
+    if (userId && key) localStorage.setItem(WORKSPACE_KEY, JSON.stringify({ userId, key }));
+    else localStorage.removeItem(WORKSPACE_KEY);
+  } catch { /* browser storage may be disabled */ }
+}
+export function loadWorkspaceSelection(userId: string): string | null {
+  try {
+    const raw = localStorage.getItem(WORKSPACE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { userId?: string; key?: string } | null;
+    return parsed?.userId === userId && typeof parsed.key === 'string' ? parsed.key : null;
+  } catch { return null; }
+}
 export async function getMemberships(session: AuthSession): Promise<Membership[]> {
   return request<Membership[]>(`/rest/v1/memberships?select=role,verified_at,account_status,community_id,organization_id&user_id=eq.${encodeURIComponent(session.user.id)}`,
     { method: 'GET' }, session.access_token);
+}
+export async function getAuthorizedWorkspacesMeta(session: AuthSession): Promise<WorkspaceMeta> {
+  const [orgs, comms] = await Promise.all([
+    request<{ id: string; name: string }[]>('/rest/v1/organizations?select=id,name', { method: 'GET' }, session.access_token),
+    request<{ id: string; organization_id: string; name: string }[]>('/rest/v1/communities?select=id,organization_id,name', { method: 'GET' }, session.access_token),
+  ]);
+  const organizations: Record<string, string> = {};
+  for (const o of orgs) organizations[o.id] = o.name;
+  const communities: Record<string, { name: string; organization_id: string }> = {};
+  for (const c of comms) communities[c.id] = { name: c.name, organization_id: c.organization_id };
+  return { organizations, communities };
 }

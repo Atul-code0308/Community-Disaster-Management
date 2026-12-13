@@ -11,6 +11,8 @@ import { ResponseStoreProvider } from '@/store/ResponseStore';
 import { VolunteerStoreProvider } from '@/store/VolunteerStore';
 import { CommunityProvider } from './CommunityContext';
 import { EmergencyModeProvider, useEmergencyMode } from './EmergencyModeContext';
+import { useAuth } from './AuthContext';
+import { membershipKey } from '@/lib/supabaseAuth';
 import { Header } from './Header';
 import { RoleGuard } from './RoleGuard';
 import { RoleProvider } from './RoleContext';
@@ -32,6 +34,8 @@ function EmergencyBarSlot() {
 
 function ShellInner() {
   const { active } = useEmergencyMode();
+  const { membership } = useAuth();
+  const workspaceKey = membership ? membershipKey(membership) : 'none';
   const { theme, setTheme } = useTheme();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const main = useRef<HTMLElement>(null);
@@ -64,7 +68,7 @@ function ShellInner() {
         <div className="shell__main">
           <EmergencyBarSlot />
           <Header theme={theme} setTheme={setTheme} />
-          <main id="main" ref={main} tabIndex={-1} className="shell__content"><ErrorBoundary resetKey={pathname}><Suspense fallback={<LoadingState label="Loading page…" />}><RoleGuard><Outlet /></RoleGuard></Suspense></ErrorBoundary></main>
+          <main id="main" ref={main} tabIndex={-1} className="shell__content"><ErrorBoundary key={workspaceKey} resetKey={`${pathname}:${workspaceKey}`}><Suspense fallback={<LoadingState label="Loading page…" />}><RoleGuard><Outlet /></RoleGuard></Suspense></ErrorBoundary></main>
         </div>
         <MobileNav drawerOpen={drawerOpen} setDrawerOpen={setDrawerOpen} />
       </div>

@@ -1,5 +1,5 @@
 /* Session 29: shared refinements using the established tokens. */
-.workspace-identity{display:flex;flex-direction:column;gap:2px;max-width:34rem;overflow-wrap:anywhere}.workspace-identity span{font-size:var(--fs-xs);color:var(--text-2)}
+.workspace-identity{display:flex;flex-direction:column;gap:2px;max-width:34rem;overflow-wrap:anywhere}.workspace-identity span{font-size:var(--fs-xs);color:var(--text-2)}.workspace-identity--multi{gap:4px}.workspace-switcher{min-height:38px;padding:4px 30px 4px 10px;font-weight:700;font-size:var(--fs-sm);max-width:100%}
 .module-results{list-style:none;margin:0;padding:var(--sp-2);display:grid;gap:var(--sp-1)}.module-results a{display:block;padding:var(--sp-3);min-height:44px;border-radius:var(--radius-md)}.module-results a:hover{background:var(--surface-2)}
 .backend-command-mode{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-3);padding:var(--sp-4);background:var(--surface-2);border-bottom:2px solid var(--border-strong)}.backend-command-mode span{flex:1 1 260px}
 .page h1{font-size:clamp(1.5rem,3vw,var(--fs-2xl))}.page__header>*{min-width:0}.page__actions{align-items:center}

@@ -9,7 +9,10 @@
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "test": "vitest run",
-    "security:check": "node scripts/session30-security.mjs"
+    "security:check": "node scripts/session30-security.mjs",
+    "demo:seed": "node scripts/demo-seed.mjs",
+    "demo:cleanup": "node scripts/demo-cleanup.mjs",
+    "demo:verify": "node scripts/demo-live-verify.mjs"
   },
   "dependencies": {
     "@fontsource-variable/public-sans": "^5.3.0",
